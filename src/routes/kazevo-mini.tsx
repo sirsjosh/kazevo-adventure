@@ -42,6 +42,7 @@ import kid2 from "@/assets/kid-2.jpg.asset.json";
 import kid3 from "@/assets/kid-3.jpg.asset.json";
 import kid4 from "@/assets/kid-4.jpg.asset.json";
 import kid5 from "@/assets/kid-5.jpg.asset.json";
+import { CookieSettingsLink } from "@/components/CookieConsent";
 
 const SITE_URL = "https://kazevo.store";
 const PAGE_URL = `${SITE_URL}/kazevo-mini`;
@@ -566,6 +567,10 @@ function KazevoMiniPage() {
           <a className="hover:text-foreground" href="/legal">
             Legal Notice
           </a>
+          <a className="hover:text-foreground" href="/privacy">
+            Privacy
+          </a>
+          <CookieSettingsLink />
           <a className="hover:text-foreground" href="/contact">
             Contact
           </a>

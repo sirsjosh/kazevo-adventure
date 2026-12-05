@@ -2,6 +2,7 @@ import { ArrowLeft, Mountain } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { CartButton } from "@/components/CartButton";
+import { CookieSettingsLink } from "@/components/CookieConsent";
 
 export function PolicyPage({
   title,
@@ -50,7 +51,13 @@ export function PolicyPage({
       </main>
 
       <footer className="border-t border-border">
-        <p className="py-8 text-center text-xs text-muted-foreground">
+        <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 pt-8 text-xs text-muted-foreground">
+          <a className="hover:text-foreground" href="/privacy">
+            Privacy Policy
+          </a>
+          <CookieSettingsLink />
+        </div>
+        <p className="pb-8 pt-3 text-center text-xs text-muted-foreground">
           © {new Date().getFullYear()} kazevo by solarah. Built for the light and fast.
         </p>
       </footer>

@@ -110,6 +110,7 @@ import outdoor2 from "@/assets/outdoor-2.jpg.asset.json";
 import logoAsset from "@/assets/kazevo-logo.png.asset.json";
 import ctaClip from "@/assets/cta-clip.mp4.asset.json";
 import ctaPoster from "@/assets/cta-poster.jpg.asset.json";
+import { CookieSettingsLink } from "@/components/CookieConsent";
 
 
 
@@ -629,6 +630,10 @@ function Landing() {
             <a className="hover:text-foreground" href="/legal">
               Legal
             </a>
+            <a className="hover:text-foreground" href="/privacy">
+              Privacy
+            </a>
+            <CookieSettingsLink />
             <a className="hover:text-foreground" href="/contact">
               Contact
             </a>

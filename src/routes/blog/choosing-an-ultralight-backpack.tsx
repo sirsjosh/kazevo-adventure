@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Mountain } from "lucide-react";
 
 import { CartButton } from "@/components/CartButton";
+import { CookieSettingsLink } from "@/components/CookieConsent";
 
 const SITE_URL = "https://kazevo-adventure-launch.lovable.app";
 const URL = `${SITE_URL}/blog/choosing-an-ultralight-backpack`;
@@ -156,6 +157,12 @@ function Guide() {
 
       <footer className="border-t border-border/60 py-10 text-center text-sm text-muted-foreground">
         © {new Date().getFullYear()} kazevo by solarah
+        <div className="mt-3 flex justify-center gap-5 text-xs">
+          <a className="hover:text-foreground" href="/privacy">
+            Privacy Policy
+          </a>
+          <CookieSettingsLink />
+        </div>
       </footer>
     </div>
   );

@@ -1,7 +1,7 @@
 declare global {
   interface Window {
     fbq?: (
-      event: "track" | "trackCustom" | "init" | "config",
+      event: "track" | "trackCustom" | "init" | "config" | "consent",
       name: string,
       params?: Record<string, unknown>,
       options?: { eventID?: string },
@@ -22,6 +22,22 @@ export function getPixelId(): string {
 export function isTrackingEnabled(): boolean {
   if (typeof window === "undefined") return false;
   return TRACKING_HOSTS.includes(window.location.hostname);
+}
+
+/**
+ * Advertising consent from the cookie banner. The pixel starts revoked (head
+ * script) and only sends once MetaPixelTracker confirms consent.
+ */
+let advertisingConsent = false;
+
+export function setPixelConsent(granted: boolean) {
+  advertisingConsent = granted;
+  if (typeof window !== "undefined") window.fbq?.("consent", granted ? "grant" : "revoke");
+}
+
+/** Production host and advertising consent both required. */
+function canSend(): boolean {
+  return advertisingConsent && isTrackingEnabled() && !!window.fbq;
 }
 
 /** Standard Meta advanced-matching keys. */
@@ -202,15 +218,15 @@ export type ContentLine = { id: string; quantity: number; item_price: number };
  * SHA-256 hashed client-side before they are handed to Meta.
  */
 export async function initPixel(userData?: PixelUserData) {
-  if (!isTrackingEnabled() || !window.fbq) return;
+  if (!canSend()) return;
   const merged: PixelUserData = { ...readKnownUser(), ...userData };
   const externalId = userData?.external_id ?? getExternalId();
   if (externalId) merged.external_id = externalId;
   const hashed = await hashUserData(merged);
   if (Object.keys(hashed).length > 0) {
-    window.fbq("init", PIXEL_ID, hashed);
+    window.fbq?.("init", PIXEL_ID, hashed);
   } else {
-    window.fbq("init", PIXEL_ID);
+    window.fbq?.("init", PIXEL_ID);
   }
 }
 
@@ -227,13 +243,13 @@ export function trackEvent(
   params?: Record<string, unknown>,
   eventId?: string,
 ) {
-  if (!isTrackingEnabled() || !window.fbq) return;
-  window.fbq("track", event, params, { eventID: eventId ?? newEventId() });
+  if (!canSend()) return;
+  window.fbq?.("track", event, params, { eventID: eventId ?? newEventId() });
 }
 
 export function trackCustom(event: string, params?: Record<string, unknown>) {
-  if (!isTrackingEnabled() || !window.fbq) return;
-  window.fbq("trackCustom", event, params, { eventID: newEventId() });
+  if (!canSend()) return;
+  window.fbq?.("trackCustom", event, params, { eventID: newEventId() });
 }
 
 export function trackPageView() {

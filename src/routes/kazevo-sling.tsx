@@ -33,6 +33,7 @@ import sling3 from "@/assets/sling-3.jpg.asset.json";
 import sling4 from "@/assets/sling-4.jpg.asset.json";
 import sling5 from "@/assets/sling-5.jpg.asset.json";
 import sling6 from "@/assets/sling-6.jpg.asset.json";
+import { CookieSettingsLink } from "@/components/CookieConsent";
 
 const SITE_URL = "https://kazevo.store";
 const PAGE_URL = `${SITE_URL}/kazevo-sling`;
@@ -541,6 +542,10 @@ function KazevoSlingPage() {
           <a className="hover:text-foreground" href="/legal">
             Legal Notice
           </a>
+          <a className="hover:text-foreground" href="/privacy">
+            Privacy
+          </a>
+          <CookieSettingsLink />
           <a className="hover:text-foreground" href="/contact">
             Contact
           </a>

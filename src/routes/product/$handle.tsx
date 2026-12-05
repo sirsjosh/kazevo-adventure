@@ -16,6 +16,7 @@ import { useCartStore } from "@/stores/cartStore";
 import { isSoldOut, isPreorderClosed, isPreorderActive } from "@/lib/stock";
 import { useMarket } from "@/components/MarketProvider";
 import { detectCountry } from "@/lib/market";
+import { CookieSettingsLink } from "@/components/CookieConsent";
 
 const SITE_URL = "https://kazevo-adventure-launch.lovable.app";
 
@@ -290,6 +291,12 @@ function ProductDetail() {
           reviewCount={reviews.reviewCount}
         />
       </main>
+      <footer className="flex justify-center gap-5 border-t border-border py-6 text-xs text-muted-foreground">
+        <a className="hover:text-foreground" href="/privacy">
+          Privacy Policy
+        </a>
+        <CookieSettingsLink />
+      </footer>
     </div>
   );
 }

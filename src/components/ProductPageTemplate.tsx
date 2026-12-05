@@ -31,6 +31,7 @@ import { useCartStore } from "@/stores/cartStore";
 import { isSoldOut, isPreorderClosed, isPreorderActive } from "@/lib/stock";
 import { useMarket } from "@/components/MarketProvider";
 import logo from "@/assets/kazevo-logo.png.asset.json";
+import { CookieSettingsLink } from "@/components/CookieConsent";
 
 const benefitIcons = [Feather, ShieldCheck, Layers, Palette, Sparkles, Truck];
 const benefitTones = [
@@ -469,6 +470,10 @@ export function ProductPageTemplate({
           <a className="hover:text-foreground" href="/legal">
             Legal Notice
           </a>
+          <a className="hover:text-foreground" href="/privacy">
+            Privacy
+          </a>
+          <CookieSettingsLink />
           <a className="hover:text-foreground" href="/contact">
             Contact
           </a>

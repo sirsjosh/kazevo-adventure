@@ -35,6 +35,7 @@ import { useMarket } from "@/components/MarketProvider";
 
 import outdoor1 from "@/assets/outdoor-1.jpg.asset.json";
 import outdoor2 from "@/assets/outdoor-2.jpg.asset.json";
+import { CookieSettingsLink } from "@/components/CookieConsent";
 
 const SITE_URL = "https://kazevo.store";
 const PAGE_URL = `${SITE_URL}/kazevo-outdoor`;
@@ -566,6 +567,10 @@ function KazevoOutdoorPage() {
           <a className="hover:text-foreground" href="/legal">
             Legal Notice
           </a>
+          <a className="hover:text-foreground" href="/privacy">
+            Privacy
+          </a>
+          <CookieSettingsLink />
           <a className="hover:text-foreground" href="/contact">
             Contact
           </a>

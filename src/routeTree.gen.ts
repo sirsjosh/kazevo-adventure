@@ -33,6 +33,7 @@ import { Route as LargeCapacityBackpackRouteImport } from './routes/large-capaci
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as MiniCrossbodyBagRouteImport } from './routes/mini-crossbody-bag'
 import { Route as OutdoorHikingBackpackRouteImport } from './routes/outdoor-hiking-backpack'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as RetroLeatherBackpackRouteImport } from './routes/retro-leather-backpack'
 import { Route as ShippingRouteImport } from './routes/shipping'
@@ -164,6 +165,11 @@ const OutdoorHikingBackpackRoute = OutdoorHikingBackpackRouteImport.update({
   path: '/outdoor-hiking-backpack',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RefundPolicyRoute = RefundPolicyRouteImport.update({
   id: '/refund-policy',
   path: '/refund-policy',
@@ -231,6 +237,7 @@ export interface FileRoutesByFullPath {
   '/legal': typeof LegalRoute
   '/mini-crossbody-bag': typeof MiniCrossbodyBagRoute
   '/outdoor-hiking-backpack': typeof OutdoorHikingBackpackRoute
+  '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/retro-leather-backpack': typeof RetroLeatherBackpackRoute
   '/shipping': typeof ShippingRoute
@@ -265,6 +272,7 @@ export interface FileRoutesByTo {
   '/legal': typeof LegalRoute
   '/mini-crossbody-bag': typeof MiniCrossbodyBagRoute
   '/outdoor-hiking-backpack': typeof OutdoorHikingBackpackRoute
+  '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/retro-leather-backpack': typeof RetroLeatherBackpackRoute
   '/shipping': typeof ShippingRoute
@@ -300,6 +308,7 @@ export interface FileRoutesById {
   '/legal': typeof LegalRoute
   '/mini-crossbody-bag': typeof MiniCrossbodyBagRoute
   '/outdoor-hiking-backpack': typeof OutdoorHikingBackpackRoute
+  '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/retro-leather-backpack': typeof RetroLeatherBackpackRoute
   '/shipping': typeof ShippingRoute
@@ -336,6 +345,7 @@ export interface FileRouteTypes {
     | '/legal'
     | '/mini-crossbody-bag'
     | '/outdoor-hiking-backpack'
+    | '/privacy'
     | '/refund-policy'
     | '/retro-leather-backpack'
     | '/shipping'
@@ -370,6 +380,7 @@ export interface FileRouteTypes {
     | '/legal'
     | '/mini-crossbody-bag'
     | '/outdoor-hiking-backpack'
+    | '/privacy'
     | '/refund-policy'
     | '/retro-leather-backpack'
     | '/shipping'
@@ -404,6 +415,7 @@ export interface FileRouteTypes {
     | '/legal'
     | '/mini-crossbody-bag'
     | '/outdoor-hiking-backpack'
+    | '/privacy'
     | '/refund-policy'
     | '/retro-leather-backpack'
     | '/shipping'
@@ -439,6 +451,7 @@ export interface RootRouteChildren {
   LegalRoute: typeof LegalRoute
   MiniCrossbodyBagRoute: typeof MiniCrossbodyBagRoute
   OutdoorHikingBackpackRoute: typeof OutdoorHikingBackpackRoute
+  PrivacyRoute: typeof PrivacyRoute
   RefundPolicyRoute: typeof RefundPolicyRoute
   RetroLeatherBackpackRoute: typeof RetroLeatherBackpackRoute
   ShippingRoute: typeof ShippingRoute
@@ -619,6 +632,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OutdoorHikingBackpackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/refund-policy': {
       id: '/refund-policy'
       path: '/refund-policy'
@@ -703,6 +723,7 @@ const rootRouteChildren: RootRouteChildren = {
   LegalRoute: LegalRoute,
   MiniCrossbodyBagRoute: MiniCrossbodyBagRoute,
   OutdoorHikingBackpackRoute: OutdoorHikingBackpackRoute,
+  PrivacyRoute: PrivacyRoute,
   RefundPolicyRoute: RefundPolicyRoute,
   RetroLeatherBackpackRoute: RetroLeatherBackpackRoute,
   ShippingRoute: ShippingRoute,

@@ -31,6 +31,7 @@ import {
 } from "@/lib/meta-pixel";
 import { syncEmailSubscriberToShopify } from "@/lib/shopify-customers.functions";
 import { useCartStore } from "@/stores/cartStore";
+import { CookieSettingsLink } from "@/components/CookieConsent";
 
 const checkoutEmailSchema = z.string().trim().email().max(254);
 
@@ -367,6 +368,12 @@ function CheckoutPage() {
           </div>
         )}
       </main>
+      <footer className="flex justify-center gap-5 border-t border-border py-6 text-xs text-muted-foreground">
+        <a className="hover:text-foreground" href="/privacy">
+          Privacy Policy
+        </a>
+        <CookieSettingsLink />
+      </footer>
     </div>
   );
 }

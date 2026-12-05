@@ -16,8 +16,58 @@ import { DiscountPopup } from "@/components/DiscountPopup";
 import { MetaPixelTracker } from "@/components/MetaPixelTracker";
 import { MarketProvider } from "@/components/MarketProvider";
 import { useCartSync } from "@/hooks/useCartSync";
-import { getPixelId } from "@/lib/meta-pixel";
+import { CookieConsent, CookieSettingsLink } from "@/components/CookieConsent";
 import { detectCountry } from "@/lib/market";
+
+const CONSENT_DEFAULTS = `window.consentAskEverywhere = false;
+window.dataLayer = window.dataLayer || [];
+function gtag() {
+  dataLayer.push(arguments);
+}
+var outsideConsentRegions = window.consentAskEverywhere === true ? "denied" : "granted";
+gtag("consent", "default", {
+  analytics_storage: outsideConsentRegions,
+  ad_storage: outsideConsentRegions,
+  ad_user_data: outsideConsentRegions,
+  ad_personalization: outsideConsentRegions,
+});
+gtag("consent", "default", {
+  analytics_storage: "denied",
+  ad_storage: "denied",
+  ad_user_data: "denied",
+  ad_personalization: "denied",
+  wait_for_update: 500,
+  region:
+    "AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE,IS,LI,NO,GB,CH,RE,GP,MQ,GF,YT,MF,AX,CA-QC".split(
+      ",",
+    ),
+});
+(function () {
+  var signals = {
+    analytics: ["analytics_storage"],
+    advertising: ["ad_storage", "ad_user_data", "ad_personalization"],
+  };
+  for (var purpose in signals) {
+    var choice = null;
+    try {
+      var saved = JSON.parse(localStorage.getItem("cookie_consent_" + purpose) || "null");
+      if (
+        saved &&
+        (saved.choice === "denied" || (saved.choice === "granted" && Date.now() - saved.at < 365 * 86400000))
+      ) {
+        choice = saved.choice;
+      }
+    } catch (e) {}
+    if (navigator.globalPrivacyControl === true) choice = "denied";
+    if (!choice) continue;
+    var update = {};
+    signals[purpose].forEach(function (signal) {
+      update[signal] = choice;
+    });
+    gtag("consent", "update", update);
+  }
+})();
+`;
 
 
 function NotFoundComponent() {
@@ -36,6 +86,9 @@ function NotFoundComponent() {
           >
             Go home
           </Link>
+        </div>
+        <div className="mt-6 text-xs text-muted-foreground">
+          <CookieSettingsLink />
         </div>
       </div>
     </div>
@@ -74,6 +127,9 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
           >
             Go home
           </a>
+        </div>
+        <div className="mt-6 text-xs text-muted-foreground">
+          <CookieSettingsLink />
         </div>
       </div>
     </div>
@@ -120,6 +176,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       {
+        // Google Consent Mode defaults — must stay the first script.
+        children: CONSENT_DEFAULTS,
+      },
+      {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
@@ -144,7 +204,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         // Bootstrap only — init + PageView happen in MetaPixelTracker once the
         // advanced-matching values have been hashed client-side. Host-guarded so
         // preview/dev domains never attach to the Meta dataset.
-        children: `if(["kazevo.store","www.kazevo.store"].indexOf(location.hostname)>-1){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');}`,
+        children: `if(["kazevo.store","www.kazevo.store"].indexOf(location.hostname)>-1){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];n('consent','revoke');t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');}`,
       },
 
     ],
@@ -166,15 +226,6 @@ function RootShell({ children }: { children: ReactNode }) {
       <body>
         {children}
         <Scripts />
-        <noscript>
-          <img
-            height="1"
-            width="1"
-            style={{ display: "none" }}
-            src={`https://www.facebook.com/tr?id=${getPixelId()}&ev=PageView&noscript=1`}
-            alt=""
-          />
-        </noscript>
       </body>
     </html>
   );
@@ -194,6 +245,7 @@ function RootComponent() {
         <Outlet />
         <CartDrawer />
         <DiscountPopup />
+        <CookieConsent />
       </MarketProvider>
     </QueryClientProvider>
   );
