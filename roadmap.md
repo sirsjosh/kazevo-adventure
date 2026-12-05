@@ -3,6 +3,7 @@
 - [x] Regional cookie banner on kazevo.store, connected to the Facebook pixel (needs publishing to go live)
 - [x] Privacy policy page (/privacy) — draft wording, owner to review
 - [x] Save ad category answer to the campaign brief
-- [ ] Instagram identity: sharing reported complete, but fresh checks after reconnect still show no real profile — waiting for a screenshot of Instagram Connected assets to diagnose
+- [ ] Instagram identity: ads use the Page's name on Instagram for now; switch to the real profile once Josh shares it (he'll do it when publishing)
 - [x] Save audience choice to the campaign brief
-- [ ] Build the paused Facebook/Instagram campaign and send it for approval
+- [x] Build the paused Facebook/Instagram campaign (created and checked)
+- [ ] Before switching on: publish the site, settle Instagram, agree an end date, then get approval to activate
