@@ -67,6 +67,17 @@ function Shipping() {
           levied by your local customs authority. These charges are the responsibility of
           the customer.
         </p>
+        <aside
+          aria-label="Canadian delivery notice"
+          className="mt-4 border-l-4 border-primary bg-muted px-4 pb-4 pt-1"
+        >
+          <p>
+            <strong>Deliveries to Canada:</strong> Your order may be subject to
+            import taxes (GST/HST), customs duties and carrier handling fees on
+            arrival. These charges are not included in free shipping and are
+            payable by the recipient if assessed.
+          </p>
+        </aside>
       </section>
 
       <section>
