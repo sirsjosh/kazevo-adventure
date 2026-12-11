@@ -8,6 +8,7 @@ import {
   isTrackingEnabled,
   readKnownUser,
   setPixelConsent,
+  setPixelReady,
   trackPageView,
   type PixelUserData,
 } from "@/lib/meta-pixel";
@@ -19,32 +20,37 @@ import {
 export function MetaPixelTracker() {
   const router = useRouter();
   const lastPathRef = useRef<string | null>(null);
-  const initialisedRef = useRef(false);
+  const initialisingRef = useRef<Promise<void> | null>(null);
   const activeRef = useRef(false);
 
   useEffect(() => {
     if (typeof window === "undefined" || !isTrackingEnabled()) return;
     let cancelled = false;
+    let syncVersion = 0;
 
     const sync = async () => {
+      const version = ++syncVersion;
       const allowed = await canTrack("advertising");
-      if (cancelled) return;
+      if (cancelled || version !== syncVersion) return;
       if (!allowed) {
         activeRef.current = false;
+        initialisingRef.current = null;
         setPixelConsent(false);
         return;
       }
       if (activeRef.current) return;
-      activeRef.current = true;
       setPixelConsent(true);
       // Persist fbclid / _fbp / _fbc so they can be forwarded to Shopify checkout.
       captureClickIds();
-      if (!initialisedRef.current) {
-        initialisedRef.current = true;
+      if (!initialisingRef.current) {
         // Advanced matching: values are normalised and SHA-256 hashed in the browser.
         const userData: PixelUserData = { ...readKnownUser() };
-        await initPixel(userData);
+        initialisingRef.current = initPixel(userData);
       }
+      await initialisingRef.current;
+      if (cancelled || version !== syncVersion || !(await canTrack("advertising"))) return;
+      activeRef.current = true;
+      setPixelReady();
       lastPathRef.current = window.location.pathname;
       trackPageView();
     };

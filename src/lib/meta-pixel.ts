@@ -1,3 +1,5 @@
+import { canTrack, readChoice } from "./consent";
+
 declare global {
   interface Window {
     fbq?: (
@@ -29,10 +31,25 @@ export function isTrackingEnabled(): boolean {
  * script) and only sends once MetaPixelTracker confirms consent.
  */
 let advertisingConsent = false;
+let pixelReady = false;
+const pendingProductViews = new Set<() => void>();
 
 export function setPixelConsent(granted: boolean) {
   advertisingConsent = granted;
+  if (!granted) {
+    pixelReady = false;
+    pendingProductViews.clear();
+  }
   if (typeof window !== "undefined") window.fbq?.("consent", granted ? "grant" : "revoke");
+}
+
+/** Release only permitted product views after init has reached the fbq queue. */
+export function setPixelReady() {
+  if (!canSend()) return;
+  pixelReady = true;
+  const views = [...pendingProductViews];
+  pendingProductViews.clear();
+  for (const send of views) send();
 }
 
 /** Production host and advertising consent both required. */
@@ -223,6 +240,7 @@ export async function initPixel(userData?: PixelUserData) {
   const externalId = userData?.external_id ?? getExternalId();
   if (externalId) merged.external_id = externalId;
   const hashed = await hashUserData(merged);
+  if (!canSend() || readChoice("advertising") === "denied") return;
   if (Object.keys(hashed).length > 0) {
     window.fbq?.("init", PIXEL_ID, hashed);
   } else {
@@ -302,7 +320,7 @@ export function trackInitiateCheckout(
   );
 }
 
-export function trackViewContent(params: {
+export async function trackViewContent(params: {
   content_ids: string[];
   content_name: string;
   content_type: "product";
@@ -310,7 +328,12 @@ export function trackViewContent(params: {
   value: number;
   contents?: ContentLine[];
 }) {
-  trackEvent("ViewContent", {
+  if (!isTrackingEnabled()) return;
+  const path = window.location.pathname;
+  // Resolve permission at event time, not on a later grant. Refused views are
+  // discarded; only already-permitted views can wait for initialization.
+  if (!(await canTrack("advertising"))) return;
+  const payload = {
     ...params,
     content_ids: params.content_ids.map(numericId),
     contents:
@@ -320,7 +343,14 @@ export function trackViewContent(params: {
         quantity: 1,
         item_price: params.value,
       })),
-  });
+  };
+  const send = async () => {
+    // Withdrawal and navigation may happen while permission/init is pending.
+    if (!(await canTrack("advertising")) || path !== window.location.pathname) return;
+    trackEvent("ViewContent", payload);
+  };
+  if (pixelReady) await send();
+  else pendingProductViews.add(() => void send());
 }
 
 export function trackLead(params?: { content_name?: string; value?: number; currency?: string }) {
