@@ -162,11 +162,15 @@ function ProductDetail() {
       price: selectedVariant.price,
       quantity: 1,
       selectedOptions: selectedVariant.selectedOptions,
-      imageUrl: getVariantImage(selectedVariant.selectedOptions),
+      imageUrl: mainImage?.url ?? getVariantImage(selectedVariant.selectedOptions),
     });
   };
 
-  const mainImage = product.images.edges[0]?.node;
+  // The photo follows the selected colour/variant when Shopify has one for it.
+  const firstImage = product.images.edges[0]?.node;
+  const mainImage = selectedVariant?.image?.url
+    ? { url: selectedVariant.image.url, altText: `${product.title} – ${selectedVariant.title}` }
+    : firstImage;
 
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
@@ -200,6 +204,7 @@ function ProductDetail() {
           <div className="aspect-square overflow-hidden rounded-3xl bg-muted">
             {mainImage ? (
               <img
+                key={mainImage.url}
                 src={mainImage.url}
                 alt={mainImage.altText ?? product.title}
                 className="h-full w-full object-cover"

@@ -15,3 +15,6 @@
 - [x] Save audience choice to the campaign brief
 - [x] Build the paused Facebook/Instagram campaign (created and checked)
 - [ ] Before switching on: publish the site, settle Instagram, agree an end date, then get approval to activate
+
+- [x] Dedicated pages for the six new products; photo follows the selected colour (checked in the browser)
+- [ ] Add size, weight and material to the six new pages — waits on Josh's supplier details

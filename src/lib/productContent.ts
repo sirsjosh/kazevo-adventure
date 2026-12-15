@@ -1552,6 +1552,464 @@ export const productPages = {
       "A soft canvas shoulder tote for commuting and campus: magnetic snap top, interior zip pocket, 300 g, seven everyday colours. Free worldwide shipping and 7-day returns.",
     fallbackImage: `${CDN}/O1CN01uMiTJI1Bs2xD4cceP__0-0-cib.jpg?v=1787145239`,
   },
+  "colour-block-waist-chest-bag": {
+    path: "/colour-block-waist-chest-bag",
+    handle: "kazevo-colour-block-lightweight-portable-waist-chest-bag",
+    name: "Kazevo Colour-Block Lightweight Portable Waist Chest Bag",
+    eyebrow: "Hands-free · Everyday · Travel",
+    headline: ["kazevo", "colour-block", "waist chest bag"],
+    intro:
+      "A small half-moon bag in bold colour-block tones. Wear it across the body, on the chest or at the waist and keep your hands free.",
+    bullets: [
+      "Lightweight and portable",
+      "Crossbody, chest or waist wear",
+      "Zip-close front",
+      "Three colourways",
+    ],
+    benefits: [
+      {
+        title: "Three ways to wear it",
+        body: "Sling it across the body, pull it up onto the chest or clip it round the waist — one bag for the walk, the ride and the queue.",
+      },
+      {
+        title: "Light enough to forget",
+        body: "A lightweight, portable build that carries the essentials without weighing a shoulder down.",
+      },
+      {
+        title: "Colour-block, kazevo style",
+        body: "Contrast panels and cord details give a small bag a lot of personality.",
+      },
+      {
+        title: "Zipped and secure",
+        body: "Zip closures keep your phone, cards and keys where you put them.",
+      },
+      {
+        title: "Pick your mood",
+        body: "Obsidian Black for everything, Sky Blue for sunny days, Dusk Purple when you want to be seen.",
+      },
+      {
+        title: "Free worldwide shipping",
+        body: "Ships free anywhere we deliver, backed by our 30-day return policy.",
+      },
+    ],
+    benefitsHeading: "Small bag, loud colours",
+    benefitsSub: "A lightweight colour-block bag you can wear three ways.",
+    specs: [
+      ["Style", "Half-moon waist / chest bag"],
+      ["Carry", "Crossbody, chest or waist"],
+      ["Closure", "Zip"],
+      ["Colours", "Obsidian Black, Sky Blue, Dusk Purple"],
+      ["Best for", "Everyday carry, travel, walks"],
+      ["Shipping", "Free worldwide"],
+    ],
+    faqs: [
+      {
+        q: "How can I wear it?",
+        a: "Three ways: across the body, on the chest or around the waist.",
+      },
+      {
+        q: "Which colours does it come in?",
+        a: "Obsidian Black, Sky Blue and Dusk Purple. Tap a colour on this page to see that exact bag.",
+      },
+      {
+        q: "How long does delivery take?",
+        a: "Orders are processed in 1–3 business days. Delivery is usually 7–12 business days to the United States, 8–15 to Canada and 10–20 to other international destinations. Shipping is free worldwide.",
+      },
+      {
+        q: "Can I return it?",
+        a: "Yes — we have a 30-day return policy. Email info@solarah.net to start a return; the full conditions are on our refund policy page.",
+      },
+    ],
+    ctaHeadline: "Hands free. Colour on.",
+    ctaSub: "Free worldwide shipping on every Kazevo Colour-Block Waist Chest Bag.",
+    title: "Kazevo Colour-Block Waist Chest Bag | Lightweight Crossbody",
+    description:
+      "A lightweight colour-block bag worn crossbody, on the chest or at the waist. Three colourways: Obsidian Black, Sky Blue, Dusk Purple. Free worldwide shipping.",
+    fallbackImage: `${CDN}/0001-2679041224071408090.png?v=1797339210&width=1200`,
+  },
+
+  "large-gym-travel-bag": {
+    path: "/large-gym-travel-bag",
+    handle: "kazevo-large-gym-luggage-travel-bag",
+    name: "Kazevo Large Gym Luggage Travel Bag",
+    eyebrow: "Gym · Weekend · Travel",
+    headline: ["kazevo", "large gym", "travel bag"],
+    intro:
+      "A large, lightweight barrel bag for the gym and for trips away. Carry it on one shoulder or across the body.",
+    bullets: [
+      "Large capacity",
+      "Lightweight design",
+      "Shoulder or crossbody carry",
+      "Five colourways",
+    ],
+    benefits: [
+      {
+        title: "Room for the whole kit",
+        body: "A large main compartment sized for gym gear or a short trip's worth of clothes.",
+      },
+      {
+        title: "Light before you pack it",
+        body: "The lightweight build means the weight you carry is your stuff, not the bag.",
+      },
+      {
+        title: "Two ways to carry",
+        body: "Hang it from one shoulder or wear it across the body when your hands are full.",
+      },
+      {
+        title: "Quick-reach front pocket",
+        body: "A zipped pocket on the front keeps small things from sinking to the bottom.",
+      },
+      {
+        title: "Five colours",
+        body: "Yellow, Purple, Black, Blue and Green — soft tones that still stand out in a locker room.",
+      },
+      {
+        title: "Free worldwide shipping",
+        body: "Ships free anywhere we deliver, backed by our 30-day return policy.",
+      },
+    ],
+    benefitsHeading: "From the gym to the getaway",
+    benefitsSub: "A large, lightweight bag that works for training days and travel days.",
+    specs: [
+      ["Style", "Barrel-shaped gym / travel bag"],
+      ["Carry", "Single shoulder or crossbody"],
+      ["Closure", "Zip"],
+      ["Colours", "Yellow, Purple, Black, Blue, Green"],
+      ["Best for", "Gym, weekends away, travel"],
+      ["Shipping", "Free worldwide"],
+    ],
+    faqs: [
+      {
+        q: "How is it carried?",
+        a: "On one shoulder or across the body.",
+      },
+      {
+        q: "Which colours does it come in?",
+        a: "Yellow, Purple, Black, Blue and Green. Tap a colour on this page to see that exact bag.",
+      },
+      {
+        q: "How long does delivery take?",
+        a: "Orders are processed in 1–3 business days. Delivery is usually 7–12 business days to the United States, 8–15 to Canada and 10–20 to other international destinations. Shipping is free worldwide.",
+      },
+      {
+        q: "Can I return it?",
+        a: "Yes — we have a 30-day return policy. Email info@solarah.net to start a return; the full conditions are on our refund policy page.",
+      },
+    ],
+    ctaHeadline: "Pack big. Carry light.",
+    ctaSub: "Free worldwide shipping on every Kazevo Large Gym Luggage Travel Bag.",
+    title: "Kazevo Large Gym Travel Bag | Lightweight Shoulder Duffel",
+    description:
+      "A large, lightweight bag for the gym and travel, carried on the shoulder or crossbody. Five colourways. Free worldwide shipping.",
+    fallbackImage: `${CDN}/0001-4892560441435842258.png?v=1797338699&width=1200`,
+  },
+
+  "foldable-dumpling-crossbody-bag": {
+    path: "/foldable-dumpling-crossbody-bag",
+    handle: "kazevo-foldable-dumpling-crossbody-bag",
+    name: "Kazevo Foldable Dumpling Crossbody Bag",
+    eyebrow: "Foldable · Playful · Everyday",
+    headline: ["kazevo", "foldable dumpling", "crossbody bag"],
+    intro:
+      "A soft dumpling-shaped bag with a sporty look and an illustrated front pocket. It folds away when you don't need it and carries by hand, on the shoulder or across the body.",
+    bullets: [
+      "Folds away for storage",
+      "Lightweight and portable",
+      "Hand, shoulder or crossbody carry",
+      "Four illustrated prints",
+    ],
+    benefits: [
+      {
+        title: "Folds down small",
+        body: "The foldable design packs away flat, so it's easy to keep in a suitcase or a bigger bag as a spare.",
+      },
+      {
+        title: "Three ways to carry",
+        body: "Short handles for the hand, a long strap for the shoulder or across the body.",
+      },
+      {
+        title: "Prints with a story",
+        body: "Pink Pony, Green Wonderland, Pet House and Nara Deer — each with its own illustrated pocket and matching colour-block straps.",
+      },
+      {
+        title: "Light and easy",
+        body: "A lightweight, portable build for days when you're carrying it more than filling it.",
+      },
+      {
+        title: "The dumpling shape",
+        body: "A gathered top gives the soft, rounded silhouette that makes it look like nothing else on the street.",
+      },
+      {
+        title: "Free worldwide shipping",
+        body: "Ships free anywhere we deliver, backed by our 30-day return policy.",
+      },
+    ],
+    benefitsHeading: "Soft, sporty and a little bit silly",
+    benefitsSub: "A foldable dumpling bag in four illustrated prints.",
+    specs: [
+      ["Style", "Foldable dumpling bag"],
+      ["Carry", "Hand, shoulder or crossbody"],
+      ["Storage", "Folds away when not in use"],
+      ["Prints", "Pink Pony, Green Wonderland, Pet House, Nara Deer"],
+      ["Best for", "Everyday carry, travel spare, outings"],
+      ["Shipping", "Free worldwide"],
+    ],
+    faqs: [
+      {
+        q: "How can I carry it?",
+        a: "By hand, on the shoulder or across the body.",
+      },
+      {
+        q: "Does it really fold up?",
+        a: "Yes — it has a foldable design, so it packs away when you're not using it.",
+      },
+      {
+        q: "Which prints are there?",
+        a: "Pink Pony, Green Wonderland, Pet House and Nara Deer. Tap a print on this page to see that exact bag.",
+      },
+      {
+        q: "How long does delivery take?",
+        a: "Orders are processed in 1–3 business days. Delivery is usually 7–12 business days to the United States, 8–15 to Canada and 10–20 to other international destinations. Shipping is free worldwide.",
+      },
+      {
+        q: "Can I return it?",
+        a: "Yes — we have a 30-day return policy. Email info@solarah.net to start a return; the full conditions are on our refund policy page.",
+      },
+    ],
+    ctaHeadline: "Fold it. Sling it. Love it.",
+    ctaSub: "Free worldwide shipping on every Kazevo Foldable Dumpling Crossbody Bag.",
+    title: "Kazevo Foldable Dumpling Crossbody Bag | Four Prints",
+    description:
+      "A foldable dumpling-shaped bag with a sporty look, carried by hand, on the shoulder or crossbody. Four illustrated prints. Free worldwide shipping.",
+    fallbackImage: `${CDN}/0001-5774140065726355881.png?v=1797336900&width=1200`,
+  },
+
+  "stylish-hiking-commuter-backpack": {
+    path: "/stylish-hiking-commuter-backpack",
+    handle: "kazevo-stylish-lightweight-hiking-commuter-backpack",
+    name: "Kazevo Stylish Lightweight Hiking Commuter Backpack",
+    eyebrow: "10L · Hike · Commute",
+    headline: ["kazevo", "lightweight 10L", "commuter backpack"],
+    intro:
+      "A stylish, lightweight 10L backpack in warm colour-block tones — small enough for the daily commute, ready for a hike or a trip.",
+    bullets: [
+      "10L capacity",
+      "Lightweight design",
+      "For hiking, travel and commuting",
+      "Four colourways",
+    ],
+    benefits: [
+      {
+        title: "10 litres, no more",
+        body: "A compact 10L pack for the things you actually carry every day, without the bulk of a full-size backpack.",
+      },
+      {
+        title: "Light on the shoulders",
+        body: "A lightweight design that stays comfortable from the morning train to the afternoon trail.",
+      },
+      {
+        title: "Trail look, city manners",
+        body: "Colour-block panels and cord details borrow from hiking packs, in tones that still work with office clothes.",
+      },
+      {
+        title: "Front pocket up top",
+        body: "A zipped front pocket keeps the small things within reach.",
+      },
+      {
+        title: "Four warm colourways",
+        body: "Brown, Off-White, Almond Yellow and Brick Red.",
+      },
+      {
+        title: "Free worldwide shipping",
+        body: "Ships free anywhere we deliver, backed by our 30-day return policy.",
+      },
+    ],
+    benefitsHeading: "One small pack for weekdays and weekends",
+    benefitsSub: "A lightweight 10L backpack for hiking, travel and the daily commute.",
+    specs: [
+      ["Style", "Colour-block daypack"],
+      ["Capacity", "10L"],
+      ["Closure", "Zip"],
+      ["Colours", "Brown, Off-White, Almond Yellow, Brick Red"],
+      ["Best for", "Hiking, travel, daily commuting"],
+      ["Shipping", "Free worldwide"],
+    ],
+    faqs: [
+      {
+        q: "How big is it?",
+        a: "It's a 10L backpack — a compact daypack rather than a full-size hiking pack.",
+      },
+      {
+        q: "Which colours does it come in?",
+        a: "Brown, Off-White, Almond Yellow and Brick Red, all in the 10L size. Tap a colour on this page to see that exact bag.",
+      },
+      {
+        q: "How long does delivery take?",
+        a: "Orders are processed in 1–3 business days. Delivery is usually 7–12 business days to the United States, 8–15 to Canada and 10–20 to other international destinations. Shipping is free worldwide.",
+      },
+      {
+        q: "Can I return it?",
+        a: "Yes — we have a 30-day return policy. Email info@solarah.net to start a return; the full conditions are on our refund policy page.",
+      },
+    ],
+    ctaHeadline: "Small pack. Big days.",
+    ctaSub: "Free worldwide shipping on every Kazevo Lightweight Hiking Commuter Backpack.",
+    title: "Kazevo Lightweight 10L Hiking Commuter Backpack",
+    description:
+      "A stylish, lightweight 10L backpack for hiking, travel and commuting. Four colourways: Brown, Off-White, Almond Yellow, Brick Red. Free worldwide shipping.",
+    fallbackImage: `${CDN}/0001-8747641722393050610.png?v=1797338108&width=1200`,
+  },
+
+  "small-underarm-shoulder-bag": {
+    path: "/small-underarm-shoulder-bag",
+    handle: "kazevo-small-underarm-shoulder-bag",
+    name: "Kazevo Small Underarm Shoulder Bag",
+    eyebrow: "Compact · Everyday · Evening",
+    headline: ["kazevo", "small underarm", "shoulder bag"],
+    intro:
+      "A small, sleek underarm bag that also works on the shoulder or across the body — an everyday style that goes with almost anything.",
+    bullets: [
+      "Compact size",
+      "Underarm, shoulder or crossbody wear",
+      "Versatile everyday style",
+      "Five colourways",
+    ],
+    benefits: [
+      {
+        title: "Tucks under the arm",
+        body: "A compact shape that sits close to the body, out of the way and easy to keep an eye on.",
+      },
+      {
+        title: "Three ways to wear it",
+        body: "Under the arm, on the shoulder or across the body — change it with the outfit.",
+      },
+      {
+        title: "Goes with everything",
+        body: "A clean, versatile shape that works with jeans in the day and something smarter at night.",
+      },
+      {
+        title: "Zip-top closure",
+        body: "A zip along the top keeps your essentials inside.",
+      },
+      {
+        title: "Five colours",
+        body: "White, Pink, Green, Black and Silver.",
+      },
+      {
+        title: "Free worldwide shipping",
+        body: "Ships free anywhere we deliver, backed by our 30-day return policy.",
+      },
+    ],
+    benefitsHeading: "The little bag you'll reach for daily",
+    benefitsSub: "A compact underarm bag that also wears on the shoulder or crossbody.",
+    specs: [
+      ["Style", "Small underarm bag"],
+      ["Carry", "Underarm, shoulder or crossbody"],
+      ["Closure", "Zip"],
+      ["Colours", "White, Pink, Green, Black, Silver"],
+      ["Best for", "Everyday wear, evenings out"],
+      ["Shipping", "Free worldwide"],
+    ],
+    faqs: [
+      {
+        q: "How can I wear it?",
+        a: "Under the arm, on the shoulder or across the body.",
+      },
+      {
+        q: "Which colours does it come in?",
+        a: "White, Pink, Green, Black and Silver. Tap a colour on this page to see that exact bag.",
+      },
+      {
+        q: "How long does delivery take?",
+        a: "Orders are processed in 1–3 business days. Delivery is usually 7–12 business days to the United States, 8–15 to Canada and 10–20 to other international destinations. Shipping is free worldwide.",
+      },
+      {
+        q: "Can I return it?",
+        a: "Yes — we have a 30-day return policy. Email info@solarah.net to start a return; the full conditions are on our refund policy page.",
+      },
+    ],
+    ctaHeadline: "Small bag. Every day.",
+    ctaSub: "Free worldwide shipping on every Kazevo Small Underarm Shoulder Bag.",
+    title: "Kazevo Small Underarm Shoulder Bag | Five Colours",
+    description:
+      "A compact underarm bag that also wears on the shoulder or crossbody. Five colourways: White, Pink, Green, Black, Silver. Free worldwide shipping.",
+    fallbackImage: `${CDN}/0001-7160122851157227823.png?v=1797337345&width=1200`,
+  },
+
+  "multifunction-trail-backpack": {
+    path: "/multifunction-trail-backpack",
+    handle: "kazevo-multifunction-colour-block-trail-backpack",
+    name: "Kazevo Multifunction Colour-Block Trail Backpack",
+    eyebrow: "Trail · Travel · Trips",
+    headline: ["kazevo", "colour-block", "trail backpack"],
+    intro:
+      "A lightweight trail-style backpack in colour-block tones, made for hiking, travel and day trips.",
+    bullets: [
+      "Multifunction design",
+      "Lightweight build",
+      "For hiking, travel and trips",
+      "Four colourways",
+    ],
+    benefits: [
+      {
+        title: "Trail style, everyday use",
+        body: "Cord lacing down the sides and contrast panels give it the look of a proper trail pack.",
+      },
+      {
+        title: "Light to carry",
+        body: "A lightweight build keeps the pack itself out of the way on longer days.",
+      },
+      {
+        title: "Made to multitask",
+        body: "A multifunction design that moves from a hike to a city break to a day trip without changing bags.",
+      },
+      {
+        title: "Front zip pocket",
+        body: "A zipped pocket on the front for the things you want quickly.",
+      },
+      {
+        title: "Four colourways",
+        body: "Brown, Black, Light Grey and Purple — each with its own contrast accents.",
+      },
+      {
+        title: "Free worldwide shipping",
+        body: "Ships free anywhere we deliver, backed by our 30-day return policy.",
+      },
+    ],
+    benefitsHeading: "Colour for the trail",
+    benefitsSub: "A lightweight, multifunction backpack for hiking, travel and trips.",
+    specs: [
+      ["Style", "Colour-block trail backpack"],
+      ["Closure", "Zip"],
+      ["Colours", "Brown, Black, Light Grey, Purple"],
+      ["Best for", "Hiking, travel, day trips"],
+      ["Shipping", "Free worldwide"],
+    ],
+    faqs: [
+      {
+        q: "What is it best for?",
+        a: "Hiking, travel and day trips — it's a lightweight, multifunction pack.",
+      },
+      {
+        q: "Which colours does it come in?",
+        a: "Brown, Black, Light Grey and Purple. Tap a colour on this page to see that exact bag.",
+      },
+      {
+        q: "How long does delivery take?",
+        a: "Orders are processed in 1–3 business days. Delivery is usually 7–12 business days to the United States, 8–15 to Canada and 10–20 to other international destinations. Shipping is free worldwide.",
+      },
+      {
+        q: "Can I return it?",
+        a: "Yes — we have a 30-day return policy. Email info@solarah.net to start a return; the full conditions are on our refund policy page.",
+      },
+    ],
+    ctaHeadline: "Go further. Go brighter.",
+    ctaSub: "Free worldwide shipping on every Kazevo Multifunction Colour-Block Trail Backpack.",
+    title: "Kazevo Colour-Block Trail Backpack | Lightweight Daypack",
+    description:
+      "A lightweight, multifunction trail-style backpack in colour-block tones for hiking, travel and trips. Four colourways. Free worldwide shipping.",
+    fallbackImage: `${CDN}/0001-6093895640371756120.png?v=1797336271&width=1200`,
+  },
 } satisfies Record<string, ProductPageContent>;
 
 export type ProductPageKey = keyof typeof productPages;
@@ -1760,6 +2218,14 @@ const accessoryMatchesByPath: Record<string, AccessoryId[]> = {
   "/dopamine-chest-bag": ["bottle"],
   "/crossbody-waist-bag": ["bottle"],
   "/mini-crossbody-bag": ["bottle"],
+
+  // New trail / commuter packs and the gym bag: hydration first.
+  "/stylish-hiking-commuter-backpack": ["thermos", "tumbler", "bottle"],
+  "/multifunction-trail-backpack": ["thermos", "tumbler", "bottle"],
+  "/large-gym-travel-bag": ["thermos", "tumbler", "bottle"],
+  "/colour-block-waist-chest-bag": ["bottle"],
+  "/foldable-dumpling-crossbody-bag": ["bottle"],
+  "/small-underarm-shoulder-bag": [],
 
   // Fashion / match-day bags: no accessory pairs well, keep the page clean.
   "/football-bag": [],

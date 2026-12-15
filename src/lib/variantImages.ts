@@ -119,6 +119,17 @@ export const colorDotMap: Record<string, string> = {
   "off-white": "oklch(0.95 0.015 90)",
   "apricot": "oklch(0.85 0.08 65)",
   "mint green": "oklch(0.85 0.09 165)",
+  // Waist chest bag / dumpling bag / commuter pack / underarm bag
+  "obsidian black": "oklch(0.25 0.02 285)",
+  "sky blue": "oklch(0.8 0.1 235)",
+  "dusk purple": "oklch(0.45 0.2 295)",
+  "pink pony": "oklch(0.8 0.12 0)",
+  "green wonderland": "oklch(0.86 0.13 150)",
+  "pet house": "oklch(0.8 0.08 300)",
+  "nara deer": "oklch(0.9 0.13 100)",
+  "almond yellow": "oklch(0.87 0.1 90)",
+  "brick red": "oklch(0.52 0.15 35)",
+  "silver": "oklch(0.8 0.005 285)",
 };
 
 
@@ -146,8 +157,8 @@ function lookup(map: Record<string, string>, value?: string): string | undefined
   const raw = value.trim();
   const direct = map[raw] ?? map[raw.toLowerCase()];
   if (direct) return direct;
-  // Some variants append a size, e.g. "Yellow - small" or "Cream – big".
-  const base = raw.toLowerCase().split(/\s+[-–—]\s+/)[0]?.trim();
+  // Some variants append a size, e.g. "Yellow - small", "Cream – big" or "Brown (10L)".
+  const base = raw.toLowerCase().split(/\s+[-–—]\s+|\s+\(/)[0]?.trim();
   return base ? map[base] : undefined;
 }
 

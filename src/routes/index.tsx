@@ -101,6 +101,36 @@ const DEDICATED_PAGES = [
     to: "/insulated-drinks-tote",
     title: productPages["insulated-drinks-tote"].name,
   },
+  {
+    handle: productPages["colour-block-waist-chest-bag"].handle,
+    to: "/colour-block-waist-chest-bag",
+    title: productPages["colour-block-waist-chest-bag"].name,
+  },
+  {
+    handle: productPages["large-gym-travel-bag"].handle,
+    to: "/large-gym-travel-bag",
+    title: productPages["large-gym-travel-bag"].name,
+  },
+  {
+    handle: productPages["foldable-dumpling-crossbody-bag"].handle,
+    to: "/foldable-dumpling-crossbody-bag",
+    title: productPages["foldable-dumpling-crossbody-bag"].name,
+  },
+  {
+    handle: productPages["stylish-hiking-commuter-backpack"].handle,
+    to: "/stylish-hiking-commuter-backpack",
+    title: productPages["stylish-hiking-commuter-backpack"].name,
+  },
+  {
+    handle: productPages["small-underarm-shoulder-bag"].handle,
+    to: "/small-underarm-shoulder-bag",
+    title: productPages["small-underarm-shoulder-bag"].name,
+  },
+  {
+    handle: productPages["multifunction-trail-backpack"].handle,
+    to: "/multifunction-trail-backpack",
+    title: productPages["multifunction-trail-backpack"].name,
+  },
 ] as const;
 
 

@@ -15,11 +15,13 @@ import { Route as CanvasToteBagRouteImport } from './routes/canvas-tote-bag'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ClearPvcBackpackRouteImport } from './routes/clear-pvc-backpack'
 import { Route as ColorBlockKidsBackpackRouteImport } from './routes/color-block-kids-backpack'
+import { Route as ColourBlockWaistChestBagRouteImport } from './routes/colour-block-waist-chest-bag'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CorduroyToteBagRouteImport } from './routes/corduroy-tote-bag'
 import { Route as CrossbodyWaistBagRouteImport } from './routes/crossbody-waist-bag'
 import { Route as DenimWaterBottleBagRouteImport } from './routes/denim-water-bottle-bag'
 import { Route as DopamineChestBagRouteImport } from './routes/dopamine-chest-bag'
+import { Route as FoldableDumplingCrossbodyBagRouteImport } from './routes/foldable-dumpling-crossbody-bag'
 import { Route as FootballBagRouteImport } from './routes/football-bag'
 import { Route as FootballFanLeatherCrossbodyRouteImport } from './routes/football-fan-leather-crossbody'
 import { Route as FunctionalSchoolBackpackRouteImport } from './routes/functional-school-backpack'
@@ -30,8 +32,10 @@ import { Route as KazevoMiniRouteImport } from './routes/kazevo-mini'
 import { Route as KazevoOutdoorRouteImport } from './routes/kazevo-outdoor'
 import { Route as KazevoSlingRouteImport } from './routes/kazevo-sling'
 import { Route as LargeCapacityBackpackRouteImport } from './routes/large-capacity-backpack'
+import { Route as LargeGymTravelBagRouteImport } from './routes/large-gym-travel-bag'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as MiniCrossbodyBagRouteImport } from './routes/mini-crossbody-bag'
+import { Route as MultifunctionTrailBackpackRouteImport } from './routes/multifunction-trail-backpack'
 import { Route as NewsletterAdminRouteImport } from './routes/newsletter-admin'
 import { Route as OutdoorHikingBackpackRouteImport } from './routes/outdoor-hiking-backpack'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -39,6 +43,8 @@ import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as RetroLeatherBackpackRouteImport } from './routes/retro-leather-backpack'
 import { Route as ShippingRouteImport } from './routes/shipping'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SmallUnderarmShoulderBagRouteImport } from './routes/small-underarm-shoulder-bag'
+import { Route as StylishHikingCommuterBackpackRouteImport } from './routes/stylish-hiking-commuter-backpack'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as UltraLightKidsBackpackRouteImport } from './routes/ultra-light-kids-backpack'
 import { Route as BlogChoosingAnUltralightBackpackRouteImport } from './routes/blog/choosing-an-ultralight-backpack'
@@ -74,6 +80,12 @@ const ColorBlockKidsBackpackRoute = ColorBlockKidsBackpackRouteImport.update({
   path: '/color-block-kids-backpack',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ColourBlockWaistChestBagRoute =
+  ColourBlockWaistChestBagRouteImport.update({
+    id: '/colour-block-waist-chest-bag',
+    path: '/colour-block-waist-chest-bag',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -99,6 +111,12 @@ const DopamineChestBagRoute = DopamineChestBagRouteImport.update({
   path: '/dopamine-chest-bag',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FoldableDumplingCrossbodyBagRoute =
+  FoldableDumplingCrossbodyBagRouteImport.update({
+    id: '/foldable-dumpling-crossbody-bag',
+    path: '/foldable-dumpling-crossbody-bag',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const FootballBagRoute = FootballBagRouteImport.update({
   id: '/football-bag',
   path: '/football-bag',
@@ -151,6 +169,11 @@ const LargeCapacityBackpackRoute = LargeCapacityBackpackRouteImport.update({
   path: '/large-capacity-backpack',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LargeGymTravelBagRoute = LargeGymTravelBagRouteImport.update({
+  id: '/large-gym-travel-bag',
+  path: '/large-gym-travel-bag',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LegalRoute = LegalRouteImport.update({
   id: '/legal',
   path: '/legal',
@@ -161,6 +184,12 @@ const MiniCrossbodyBagRoute = MiniCrossbodyBagRouteImport.update({
   path: '/mini-crossbody-bag',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MultifunctionTrailBackpackRoute =
+  MultifunctionTrailBackpackRouteImport.update({
+    id: '/multifunction-trail-backpack',
+    path: '/multifunction-trail-backpack',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const NewsletterAdminRoute = NewsletterAdminRouteImport.update({
   id: '/newsletter-admin',
   path: '/newsletter-admin',
@@ -196,6 +225,18 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SmallUnderarmShoulderBagRoute =
+  SmallUnderarmShoulderBagRouteImport.update({
+    id: '/small-underarm-shoulder-bag',
+    path: '/small-underarm-shoulder-bag',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StylishHikingCommuterBackpackRoute =
+  StylishHikingCommuterBackpackRouteImport.update({
+    id: '/stylish-hiking-commuter-backpack',
+    path: '/stylish-hiking-commuter-backpack',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -225,11 +266,13 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof CheckoutRoute
   '/clear-pvc-backpack': typeof ClearPvcBackpackRoute
   '/color-block-kids-backpack': typeof ColorBlockKidsBackpackRoute
+  '/colour-block-waist-chest-bag': typeof ColourBlockWaistChestBagRoute
   '/contact': typeof ContactRoute
   '/corduroy-tote-bag': typeof CorduroyToteBagRoute
   '/crossbody-waist-bag': typeof CrossbodyWaistBagRoute
   '/denim-water-bottle-bag': typeof DenimWaterBottleBagRoute
   '/dopamine-chest-bag': typeof DopamineChestBagRoute
+  '/foldable-dumpling-crossbody-bag': typeof FoldableDumplingCrossbodyBagRoute
   '/football-bag': typeof FootballBagRoute
   '/football-fan-leather-crossbody': typeof FootballFanLeatherCrossbodyRoute
   '/functional-school-backpack': typeof FunctionalSchoolBackpackRoute
@@ -240,8 +283,10 @@ export interface FileRoutesByFullPath {
   '/kazevo-outdoor': typeof KazevoOutdoorRoute
   '/kazevo-sling': typeof KazevoSlingRoute
   '/large-capacity-backpack': typeof LargeCapacityBackpackRoute
+  '/large-gym-travel-bag': typeof LargeGymTravelBagRoute
   '/legal': typeof LegalRoute
   '/mini-crossbody-bag': typeof MiniCrossbodyBagRoute
+  '/multifunction-trail-backpack': typeof MultifunctionTrailBackpackRoute
   '/newsletter-admin': typeof NewsletterAdminRoute
   '/outdoor-hiking-backpack': typeof OutdoorHikingBackpackRoute
   '/privacy': typeof PrivacyRoute
@@ -249,6 +294,8 @@ export interface FileRoutesByFullPath {
   '/retro-leather-backpack': typeof RetroLeatherBackpackRoute
   '/shipping': typeof ShippingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/small-underarm-shoulder-bag': typeof SmallUnderarmShoulderBagRoute
+  '/stylish-hiking-commuter-backpack': typeof StylishHikingCommuterBackpackRoute
   '/terms': typeof TermsRoute
   '/ultra-light-kids-backpack': typeof UltraLightKidsBackpackRoute
   '/blog/choosing-an-ultralight-backpack': typeof BlogChoosingAnUltralightBackpackRoute
@@ -261,11 +308,13 @@ export interface FileRoutesByTo {
   '/checkout': typeof CheckoutRoute
   '/clear-pvc-backpack': typeof ClearPvcBackpackRoute
   '/color-block-kids-backpack': typeof ColorBlockKidsBackpackRoute
+  '/colour-block-waist-chest-bag': typeof ColourBlockWaistChestBagRoute
   '/contact': typeof ContactRoute
   '/corduroy-tote-bag': typeof CorduroyToteBagRoute
   '/crossbody-waist-bag': typeof CrossbodyWaistBagRoute
   '/denim-water-bottle-bag': typeof DenimWaterBottleBagRoute
   '/dopamine-chest-bag': typeof DopamineChestBagRoute
+  '/foldable-dumpling-crossbody-bag': typeof FoldableDumplingCrossbodyBagRoute
   '/football-bag': typeof FootballBagRoute
   '/football-fan-leather-crossbody': typeof FootballFanLeatherCrossbodyRoute
   '/functional-school-backpack': typeof FunctionalSchoolBackpackRoute
@@ -276,8 +325,10 @@ export interface FileRoutesByTo {
   '/kazevo-outdoor': typeof KazevoOutdoorRoute
   '/kazevo-sling': typeof KazevoSlingRoute
   '/large-capacity-backpack': typeof LargeCapacityBackpackRoute
+  '/large-gym-travel-bag': typeof LargeGymTravelBagRoute
   '/legal': typeof LegalRoute
   '/mini-crossbody-bag': typeof MiniCrossbodyBagRoute
+  '/multifunction-trail-backpack': typeof MultifunctionTrailBackpackRoute
   '/newsletter-admin': typeof NewsletterAdminRoute
   '/outdoor-hiking-backpack': typeof OutdoorHikingBackpackRoute
   '/privacy': typeof PrivacyRoute
@@ -285,6 +336,8 @@ export interface FileRoutesByTo {
   '/retro-leather-backpack': typeof RetroLeatherBackpackRoute
   '/shipping': typeof ShippingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/small-underarm-shoulder-bag': typeof SmallUnderarmShoulderBagRoute
+  '/stylish-hiking-commuter-backpack': typeof StylishHikingCommuterBackpackRoute
   '/terms': typeof TermsRoute
   '/ultra-light-kids-backpack': typeof UltraLightKidsBackpackRoute
   '/blog/choosing-an-ultralight-backpack': typeof BlogChoosingAnUltralightBackpackRoute
@@ -298,11 +351,13 @@ export interface FileRoutesById {
   '/checkout': typeof CheckoutRoute
   '/clear-pvc-backpack': typeof ClearPvcBackpackRoute
   '/color-block-kids-backpack': typeof ColorBlockKidsBackpackRoute
+  '/colour-block-waist-chest-bag': typeof ColourBlockWaistChestBagRoute
   '/contact': typeof ContactRoute
   '/corduroy-tote-bag': typeof CorduroyToteBagRoute
   '/crossbody-waist-bag': typeof CrossbodyWaistBagRoute
   '/denim-water-bottle-bag': typeof DenimWaterBottleBagRoute
   '/dopamine-chest-bag': typeof DopamineChestBagRoute
+  '/foldable-dumpling-crossbody-bag': typeof FoldableDumplingCrossbodyBagRoute
   '/football-bag': typeof FootballBagRoute
   '/football-fan-leather-crossbody': typeof FootballFanLeatherCrossbodyRoute
   '/functional-school-backpack': typeof FunctionalSchoolBackpackRoute
@@ -313,8 +368,10 @@ export interface FileRoutesById {
   '/kazevo-outdoor': typeof KazevoOutdoorRoute
   '/kazevo-sling': typeof KazevoSlingRoute
   '/large-capacity-backpack': typeof LargeCapacityBackpackRoute
+  '/large-gym-travel-bag': typeof LargeGymTravelBagRoute
   '/legal': typeof LegalRoute
   '/mini-crossbody-bag': typeof MiniCrossbodyBagRoute
+  '/multifunction-trail-backpack': typeof MultifunctionTrailBackpackRoute
   '/newsletter-admin': typeof NewsletterAdminRoute
   '/outdoor-hiking-backpack': typeof OutdoorHikingBackpackRoute
   '/privacy': typeof PrivacyRoute
@@ -322,6 +379,8 @@ export interface FileRoutesById {
   '/retro-leather-backpack': typeof RetroLeatherBackpackRoute
   '/shipping': typeof ShippingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/small-underarm-shoulder-bag': typeof SmallUnderarmShoulderBagRoute
+  '/stylish-hiking-commuter-backpack': typeof StylishHikingCommuterBackpackRoute
   '/terms': typeof TermsRoute
   '/ultra-light-kids-backpack': typeof UltraLightKidsBackpackRoute
   '/blog/choosing-an-ultralight-backpack': typeof BlogChoosingAnUltralightBackpackRoute
@@ -336,11 +395,13 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/clear-pvc-backpack'
     | '/color-block-kids-backpack'
+    | '/colour-block-waist-chest-bag'
     | '/contact'
     | '/corduroy-tote-bag'
     | '/crossbody-waist-bag'
     | '/denim-water-bottle-bag'
     | '/dopamine-chest-bag'
+    | '/foldable-dumpling-crossbody-bag'
     | '/football-bag'
     | '/football-fan-leather-crossbody'
     | '/functional-school-backpack'
@@ -351,8 +412,10 @@ export interface FileRouteTypes {
     | '/kazevo-outdoor'
     | '/kazevo-sling'
     | '/large-capacity-backpack'
+    | '/large-gym-travel-bag'
     | '/legal'
     | '/mini-crossbody-bag'
+    | '/multifunction-trail-backpack'
     | '/newsletter-admin'
     | '/outdoor-hiking-backpack'
     | '/privacy'
@@ -360,6 +423,8 @@ export interface FileRouteTypes {
     | '/retro-leather-backpack'
     | '/shipping'
     | '/sitemap.xml'
+    | '/small-underarm-shoulder-bag'
+    | '/stylish-hiking-commuter-backpack'
     | '/terms'
     | '/ultra-light-kids-backpack'
     | '/blog/choosing-an-ultralight-backpack'
@@ -372,11 +437,13 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/clear-pvc-backpack'
     | '/color-block-kids-backpack'
+    | '/colour-block-waist-chest-bag'
     | '/contact'
     | '/corduroy-tote-bag'
     | '/crossbody-waist-bag'
     | '/denim-water-bottle-bag'
     | '/dopamine-chest-bag'
+    | '/foldable-dumpling-crossbody-bag'
     | '/football-bag'
     | '/football-fan-leather-crossbody'
     | '/functional-school-backpack'
@@ -387,8 +454,10 @@ export interface FileRouteTypes {
     | '/kazevo-outdoor'
     | '/kazevo-sling'
     | '/large-capacity-backpack'
+    | '/large-gym-travel-bag'
     | '/legal'
     | '/mini-crossbody-bag'
+    | '/multifunction-trail-backpack'
     | '/newsletter-admin'
     | '/outdoor-hiking-backpack'
     | '/privacy'
@@ -396,6 +465,8 @@ export interface FileRouteTypes {
     | '/retro-leather-backpack'
     | '/shipping'
     | '/sitemap.xml'
+    | '/small-underarm-shoulder-bag'
+    | '/stylish-hiking-commuter-backpack'
     | '/terms'
     | '/ultra-light-kids-backpack'
     | '/blog/choosing-an-ultralight-backpack'
@@ -408,11 +479,13 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/clear-pvc-backpack'
     | '/color-block-kids-backpack'
+    | '/colour-block-waist-chest-bag'
     | '/contact'
     | '/corduroy-tote-bag'
     | '/crossbody-waist-bag'
     | '/denim-water-bottle-bag'
     | '/dopamine-chest-bag'
+    | '/foldable-dumpling-crossbody-bag'
     | '/football-bag'
     | '/football-fan-leather-crossbody'
     | '/functional-school-backpack'
@@ -423,8 +496,10 @@ export interface FileRouteTypes {
     | '/kazevo-outdoor'
     | '/kazevo-sling'
     | '/large-capacity-backpack'
+    | '/large-gym-travel-bag'
     | '/legal'
     | '/mini-crossbody-bag'
+    | '/multifunction-trail-backpack'
     | '/newsletter-admin'
     | '/outdoor-hiking-backpack'
     | '/privacy'
@@ -432,6 +507,8 @@ export interface FileRouteTypes {
     | '/retro-leather-backpack'
     | '/shipping'
     | '/sitemap.xml'
+    | '/small-underarm-shoulder-bag'
+    | '/stylish-hiking-commuter-backpack'
     | '/terms'
     | '/ultra-light-kids-backpack'
     | '/blog/choosing-an-ultralight-backpack'
@@ -445,11 +522,13 @@ export interface RootRouteChildren {
   CheckoutRoute: typeof CheckoutRoute
   ClearPvcBackpackRoute: typeof ClearPvcBackpackRoute
   ColorBlockKidsBackpackRoute: typeof ColorBlockKidsBackpackRoute
+  ColourBlockWaistChestBagRoute: typeof ColourBlockWaistChestBagRoute
   ContactRoute: typeof ContactRoute
   CorduroyToteBagRoute: typeof CorduroyToteBagRoute
   CrossbodyWaistBagRoute: typeof CrossbodyWaistBagRoute
   DenimWaterBottleBagRoute: typeof DenimWaterBottleBagRoute
   DopamineChestBagRoute: typeof DopamineChestBagRoute
+  FoldableDumplingCrossbodyBagRoute: typeof FoldableDumplingCrossbodyBagRoute
   FootballBagRoute: typeof FootballBagRoute
   FootballFanLeatherCrossbodyRoute: typeof FootballFanLeatherCrossbodyRoute
   FunctionalSchoolBackpackRoute: typeof FunctionalSchoolBackpackRoute
@@ -460,8 +539,10 @@ export interface RootRouteChildren {
   KazevoOutdoorRoute: typeof KazevoOutdoorRoute
   KazevoSlingRoute: typeof KazevoSlingRoute
   LargeCapacityBackpackRoute: typeof LargeCapacityBackpackRoute
+  LargeGymTravelBagRoute: typeof LargeGymTravelBagRoute
   LegalRoute: typeof LegalRoute
   MiniCrossbodyBagRoute: typeof MiniCrossbodyBagRoute
+  MultifunctionTrailBackpackRoute: typeof MultifunctionTrailBackpackRoute
   NewsletterAdminRoute: typeof NewsletterAdminRoute
   OutdoorHikingBackpackRoute: typeof OutdoorHikingBackpackRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -469,6 +550,8 @@ export interface RootRouteChildren {
   RetroLeatherBackpackRoute: typeof RetroLeatherBackpackRoute
   ShippingRoute: typeof ShippingRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SmallUnderarmShoulderBagRoute: typeof SmallUnderarmShoulderBagRoute
+  StylishHikingCommuterBackpackRoute: typeof StylishHikingCommuterBackpackRoute
   TermsRoute: typeof TermsRoute
   UltraLightKidsBackpackRoute: typeof UltraLightKidsBackpackRoute
   BlogChoosingAnUltralightBackpackRoute: typeof BlogChoosingAnUltralightBackpackRoute
@@ -519,6 +602,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ColorBlockKidsBackpackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/colour-block-waist-chest-bag': {
+      id: '/colour-block-waist-chest-bag'
+      path: '/colour-block-waist-chest-bag'
+      fullPath: '/colour-block-waist-chest-bag'
+      preLoaderRoute: typeof ColourBlockWaistChestBagRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -552,6 +642,13 @@ declare module '@tanstack/react-router' {
       path: '/dopamine-chest-bag'
       fullPath: '/dopamine-chest-bag'
       preLoaderRoute: typeof DopamineChestBagRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/foldable-dumpling-crossbody-bag': {
+      id: '/foldable-dumpling-crossbody-bag'
+      path: '/foldable-dumpling-crossbody-bag'
+      fullPath: '/foldable-dumpling-crossbody-bag'
+      preLoaderRoute: typeof FoldableDumplingCrossbodyBagRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/football-bag': {
@@ -624,6 +721,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LargeCapacityBackpackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/large-gym-travel-bag': {
+      id: '/large-gym-travel-bag'
+      path: '/large-gym-travel-bag'
+      fullPath: '/large-gym-travel-bag'
+      preLoaderRoute: typeof LargeGymTravelBagRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/legal': {
       id: '/legal'
       path: '/legal'
@@ -636,6 +740,13 @@ declare module '@tanstack/react-router' {
       path: '/mini-crossbody-bag'
       fullPath: '/mini-crossbody-bag'
       preLoaderRoute: typeof MiniCrossbodyBagRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/multifunction-trail-backpack': {
+      id: '/multifunction-trail-backpack'
+      path: '/multifunction-trail-backpack'
+      fullPath: '/multifunction-trail-backpack'
+      preLoaderRoute: typeof MultifunctionTrailBackpackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/newsletter-admin': {
@@ -687,6 +798,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/small-underarm-shoulder-bag': {
+      id: '/small-underarm-shoulder-bag'
+      path: '/small-underarm-shoulder-bag'
+      fullPath: '/small-underarm-shoulder-bag'
+      preLoaderRoute: typeof SmallUnderarmShoulderBagRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stylish-hiking-commuter-backpack': {
+      id: '/stylish-hiking-commuter-backpack'
+      path: '/stylish-hiking-commuter-backpack'
+      fullPath: '/stylish-hiking-commuter-backpack'
+      preLoaderRoute: typeof StylishHikingCommuterBackpackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -725,11 +850,13 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRoute: CheckoutRoute,
   ClearPvcBackpackRoute: ClearPvcBackpackRoute,
   ColorBlockKidsBackpackRoute: ColorBlockKidsBackpackRoute,
+  ColourBlockWaistChestBagRoute: ColourBlockWaistChestBagRoute,
   ContactRoute: ContactRoute,
   CorduroyToteBagRoute: CorduroyToteBagRoute,
   CrossbodyWaistBagRoute: CrossbodyWaistBagRoute,
   DenimWaterBottleBagRoute: DenimWaterBottleBagRoute,
   DopamineChestBagRoute: DopamineChestBagRoute,
+  FoldableDumplingCrossbodyBagRoute: FoldableDumplingCrossbodyBagRoute,
   FootballBagRoute: FootballBagRoute,
   FootballFanLeatherCrossbodyRoute: FootballFanLeatherCrossbodyRoute,
   FunctionalSchoolBackpackRoute: FunctionalSchoolBackpackRoute,
@@ -740,8 +867,10 @@ const rootRouteChildren: RootRouteChildren = {
   KazevoOutdoorRoute: KazevoOutdoorRoute,
   KazevoSlingRoute: KazevoSlingRoute,
   LargeCapacityBackpackRoute: LargeCapacityBackpackRoute,
+  LargeGymTravelBagRoute: LargeGymTravelBagRoute,
   LegalRoute: LegalRoute,
   MiniCrossbodyBagRoute: MiniCrossbodyBagRoute,
+  MultifunctionTrailBackpackRoute: MultifunctionTrailBackpackRoute,
   NewsletterAdminRoute: NewsletterAdminRoute,
   OutdoorHikingBackpackRoute: OutdoorHikingBackpackRoute,
   PrivacyRoute: PrivacyRoute,
@@ -749,6 +878,8 @@ const rootRouteChildren: RootRouteChildren = {
   RetroLeatherBackpackRoute: RetroLeatherBackpackRoute,
   ShippingRoute: ShippingRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SmallUnderarmShoulderBagRoute: SmallUnderarmShoulderBagRoute,
+  StylishHikingCommuterBackpackRoute: StylishHikingCommuterBackpackRoute,
   TermsRoute: TermsRoute,
   UltraLightKidsBackpackRoute: UltraLightKidsBackpackRoute,
   BlogChoosingAnUltralightBackpackRoute: BlogChoosingAnUltralightBackpackRoute,
