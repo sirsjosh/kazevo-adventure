@@ -1,8 +1,9 @@
 # Roadmap
 
 - [x] Verify the newsletter Shopify 401 and unsafe success markers.
-- [x] Add private owner access for the verified hokojoshua@gmail.com account and safe delivery claims.
-- [ ] Finish owner controls, consent-safe email capture, authentication replacement, and regression checks.
+- [x] Reserve owner access for hokojoshua@gmail.com and add safe delivery claims.
+- [x] Finish owner controls, consent-safe email capture, and authentication replacement (22 regression tests passed; signed-out restrictions and real signup capture checked).
+- [ ] Verify signed-in owner controls — waits on the approved owner signing in; the temporary test-account request was declined.
 - [ ] Verify live Shopify delivery and reconcile historical failures — waits on Shopify app credentials and owner sign-in.
 
 - [x] Verify and fix product-view tracking during consent/pixel startup (eight regression tests; direct landing browser sends checked)
