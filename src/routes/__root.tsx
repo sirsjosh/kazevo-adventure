@@ -18,6 +18,7 @@ import { MarketProvider } from "@/components/MarketProvider";
 import { useCartSync } from "@/hooks/useCartSync";
 import { CookieConsent, CookieSettingsLink } from "@/components/CookieConsent";
 import { detectCountry } from "@/lib/market";
+import { AuthSessionProvider } from "@/components/AuthSessionProvider";
 
 const CONSENT_DEFAULTS = `window.consentAskEverywhere = false;
 window.dataLayer = window.dataLayer || [];
@@ -239,6 +240,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <AuthSessionProvider>
       <MarketProvider initialCountryCode={countryCode}>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <MetaPixelTracker />
@@ -247,6 +249,7 @@ function RootComponent() {
         <DiscountPopup />
         <CookieConsent />
       </MarketProvider>
+      </AuthSessionProvider>
     </QueryClientProvider>
   );
 }

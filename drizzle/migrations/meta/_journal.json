@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797335647613,
+      "tag": "0000_newsletter_owner_access_and_safe_sync_state",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797335705669,
+      "tag": "0001_allow_verified_newsletter_owner_activation",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797335796853,
+      "tag": "0002_record_explicit_newsletter_permission_and_preserve_unsubscribes",
+      "breakpoints": true
+    }
+  ]
+}

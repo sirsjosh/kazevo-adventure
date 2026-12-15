@@ -1,73 +1,60 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { isNewsletterOwner, NEWSLETTER_NOTICE_VERSION } from "./newsletter";
 
-const inputSchema = z.object({
-  email: z.string().trim().email().max(254),
-  source: z.string().max(60).optional(),
-});
+const inputSchema = z.object({ email: z.string().trim().email().max(254), source: z.string().max(60).optional() });
 
-/**
- * Syncs an email subscriber into Shopify.
- *
- * Security: this endpoint is callable by anyone, so it never trusts the caller.
- * It only acts on emails that already exist as an unsynced row in
- * `email_subscribers`, marks the row as synced first (so repeat calls become
- * no-ops), and always returns an opaque `{ status: "ok" }` so callers cannot
- * enumerate whether an email is an existing Shopify customer.
- */
+/** Compatibility for older pages: public calls do not use private Shopify credentials. */
 export const syncEmailSubscriberToShopify = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => inputSchema.parse(data))
-  .handler(async ({ data }): Promise<{ status: "ok" }> => {
-    const shopDomain = process.env["SHOPIFY_STORE_PERMANENT_DOMAIN"];
-    const token =
-      process.env["SHOPIFY_ADMIN_API_TOKEN"] ?? process.env["SHOPIFY_ACCESS_TOKEN"];
+  .handler(async (): Promise<{ status: "ok" }> => ({ status: "ok" }));
 
-    const email = data.email.toLowerCase();
-    const tags = ["kazevo-popup", data.source ?? "discount_popup"];
-
-    try {
-      if (!shopDomain || !token) {
-        console.error("Shopify customer sync skipped: missing store domain or admin token");
-        return { status: "ok" };
-      }
-
-      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-
-      // Claim the subscriber row: only rows captured through our own flows and
-      // not yet synced are eligible. This makes the endpoint non-forgeable for
-      // arbitrary third-party emails and idempotent under repeat calls.
-      const { data: claimed, error: claimError } = await supabaseAdmin
-        .from("email_subscribers")
-        .update({ shopify_synced_at: new Date().toISOString() })
-        .eq("email", email)
-        .is("shopify_synced_at", null)
-        .select("id");
-
-      if (claimError) {
-        console.error("Shopify customer sync claim failed:", claimError.message);
-        return { status: "ok" };
-      }
-
-      if (!claimed || claimed.length === 0) {
-        // Unknown or already-synced email: do nothing, reveal nothing.
-        return { status: "ok" };
-      }
-
-      const { syncSubscriberToShopify } = await import("./shopify-customers.server");
-      const result = await syncSubscriberToShopify(shopDomain, token, email, tags);
-
-      if (result.status === "error") {
-        console.error("Shopify customer sync failed:", result.message);
-        // Allow a later retry for this subscriber.
-        await supabaseAdmin
-          .from("email_subscribers")
-          .update({ shopify_synced_at: null })
-          .eq("email", email);
-      }
-    } catch (error) {
-      console.error("Shopify customer sync threw:", error);
-    }
-
-    return { status: "ok" };
+export const getNewsletterSyncStatus = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data: activated, error: activationError } = await context.supabase.rpc("activate_newsletter_owner");
+    if (activationError || !activated) return { authorized: false as const };
+    const { data: owner, error: roleError } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "owner" });
+    if (!isNewsletterOwner(context.userId, { data: owner, error: roleError })) return { authorized: false as const };
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const [pending, synced, excluded, held] = await Promise.all([
+      supabaseAdmin.from("email_subscribers").select("id", { count: "exact", head: true }).eq("marketing_opt_in", true).not("marketing_consent_at", "is", null).eq("marketing_notice_version", NEWSLETTER_NOTICE_VERSION).is("shopify_synced_at", null).or("shopify_sync_error_code.is.null,shopify_sync_error_code.neq.unsubscribed"),
+      supabaseAdmin.from("email_subscribers").select("id", { count: "exact", head: true }).eq("marketing_opt_in", true).not("shopify_synced_at", "is", null),
+      supabaseAdmin.from("email_subscribers").select("id", { count: "exact", head: true }).eq("marketing_opt_in", false),
+      supabaseAdmin.from("email_subscribers").select("id", { count: "exact", head: true }).eq("shopify_sync_error_code", "unsubscribed"),
+    ]);
+    if ([pending, synced, excluded, held].some(result => result.error)) throw new Error("Newsletter totals unavailable");
+    return {
+      authorized: true as const,
+      configured: !!process.env["SHOPIFY_STORE_PERMANENT_DOMAIN"] && !!process.env["SHOPIFY_ADMIN_CLIENT_ID"] && !!process.env["SHOPIFY_ADMIN_CLIENT_SECRET"],
+      pending: pending.count ?? 0, synced: synced.count ?? 0, excluded: excluded.count ?? 0, held: held.count ?? 0,
+    };
   });
 
+export const syncPendingNewsletters = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data: owner, error: roleError } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "owner" });
+    if (!isNewsletterOwner(context.userId, { data: owner, error: roleError })) throw new Error("Store owner access required");
+    const shopDomain = process.env["SHOPIFY_STORE_PERMANENT_DOMAIN"];
+    const clientId = process.env["SHOPIFY_ADMIN_CLIENT_ID"];
+    const clientSecret = process.env["SHOPIFY_ADMIN_CLIENT_SECRET"];
+    if (!shopDomain || !clientId || !clientSecret) return { status: "not_configured" as const, synced: 0, failed: 0, skipped: 0 };
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { createShopifyAdmin, syncSubscriberToShopify, deliverNewsletterBatch } = await import("./shopify-customers.server");
+    // Validate settings before reserving any rows.
+    const admin = createShopifyAdmin({ shopDomain, clientId, clientSecret });
+    const claimId = crypto.randomUUID();
+    const { data: claimed, error: claimError } = await supabaseAdmin.rpc("claim_newsletter_sync", { _claim_id: claimId, _limit: 10 });
+    if (claimError) throw new Error("Could not reserve newsletter deliveries");
+    const totals = await deliverNewsletterBatch(claimed ?? [],
+      subscriber => syncSubscriberToShopify(admin, subscriber.email, ["kazevo-newsletter", subscriber.source], subscriber.marketing_consent_at!),
+      async (id, success, code) => {
+        const { data: finished, error } = await supabaseAdmin.rpc("finish_newsletter_sync", { _id: id, _claim_id: claimId, _success: success, ...(code ? { _error_code: code } : {}) });
+        if (error) console.error("Newsletter delivery state could not be saved");
+        return !error && !!finished;
+      },
+    );
+    return { status: "complete" as const, ...totals };
+  });

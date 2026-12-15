@@ -29,7 +29,6 @@ import {
   saveKnownUser,
   setAdvancedMatching,
 } from "@/lib/meta-pixel";
-import { syncEmailSubscriberToShopify } from "@/lib/shopify-customers.functions";
 import { useCartStore } from "@/stores/cartStore";
 import { CookieSettingsLink } from "@/components/CookieConsent";
 
@@ -119,10 +118,6 @@ function CheckoutPage() {
     if (insertError && insertError.code !== "23505") {
       console.error("Checkout email capture failed:", insertError);
     }
-
-    void syncEmailSubscriberToShopify({
-      data: { email: clean, source: "kazevo-checkout" },
-    }).catch(() => undefined);
 
     return clean;
   };

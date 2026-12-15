@@ -1,5 +1,10 @@
 # Roadmap
 
+- [x] Verify the newsletter Shopify 401 and unsafe success markers.
+- [x] Add private owner access for the verified hokojoshua@gmail.com account and safe delivery claims.
+- [ ] Finish owner controls, consent-safe email capture, authentication replacement, and regression checks.
+- [ ] Verify live Shopify delivery and reconcile historical failures — waits on Shopify app credentials and owner sign-in.
+
 - [x] Verify and fix product-view tracking during consent/pixel startup (eight regression tests; direct landing browser sends checked)
 
 - [x] Regional cookie banner on kazevo.store, connected to the Facebook pixel (needs publishing to go live)

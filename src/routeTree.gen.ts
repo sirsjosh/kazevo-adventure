@@ -32,6 +32,7 @@ import { Route as KazevoSlingRouteImport } from './routes/kazevo-sling'
 import { Route as LargeCapacityBackpackRouteImport } from './routes/large-capacity-backpack'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as MiniCrossbodyBagRouteImport } from './routes/mini-crossbody-bag'
+import { Route as NewsletterAdminRouteImport } from './routes/newsletter-admin'
 import { Route as OutdoorHikingBackpackRouteImport } from './routes/outdoor-hiking-backpack'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
@@ -160,6 +161,11 @@ const MiniCrossbodyBagRoute = MiniCrossbodyBagRouteImport.update({
   path: '/mini-crossbody-bag',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsletterAdminRoute = NewsletterAdminRouteImport.update({
+  id: '/newsletter-admin',
+  path: '/newsletter-admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OutdoorHikingBackpackRoute = OutdoorHikingBackpackRouteImport.update({
   id: '/outdoor-hiking-backpack',
   path: '/outdoor-hiking-backpack',
@@ -236,6 +242,7 @@ export interface FileRoutesByFullPath {
   '/large-capacity-backpack': typeof LargeCapacityBackpackRoute
   '/legal': typeof LegalRoute
   '/mini-crossbody-bag': typeof MiniCrossbodyBagRoute
+  '/newsletter-admin': typeof NewsletterAdminRoute
   '/outdoor-hiking-backpack': typeof OutdoorHikingBackpackRoute
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
@@ -271,6 +278,7 @@ export interface FileRoutesByTo {
   '/large-capacity-backpack': typeof LargeCapacityBackpackRoute
   '/legal': typeof LegalRoute
   '/mini-crossbody-bag': typeof MiniCrossbodyBagRoute
+  '/newsletter-admin': typeof NewsletterAdminRoute
   '/outdoor-hiking-backpack': typeof OutdoorHikingBackpackRoute
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
@@ -307,6 +315,7 @@ export interface FileRoutesById {
   '/large-capacity-backpack': typeof LargeCapacityBackpackRoute
   '/legal': typeof LegalRoute
   '/mini-crossbody-bag': typeof MiniCrossbodyBagRoute
+  '/newsletter-admin': typeof NewsletterAdminRoute
   '/outdoor-hiking-backpack': typeof OutdoorHikingBackpackRoute
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
@@ -344,6 +353,7 @@ export interface FileRouteTypes {
     | '/large-capacity-backpack'
     | '/legal'
     | '/mini-crossbody-bag'
+    | '/newsletter-admin'
     | '/outdoor-hiking-backpack'
     | '/privacy'
     | '/refund-policy'
@@ -379,6 +389,7 @@ export interface FileRouteTypes {
     | '/large-capacity-backpack'
     | '/legal'
     | '/mini-crossbody-bag'
+    | '/newsletter-admin'
     | '/outdoor-hiking-backpack'
     | '/privacy'
     | '/refund-policy'
@@ -414,6 +425,7 @@ export interface FileRouteTypes {
     | '/large-capacity-backpack'
     | '/legal'
     | '/mini-crossbody-bag'
+    | '/newsletter-admin'
     | '/outdoor-hiking-backpack'
     | '/privacy'
     | '/refund-policy'
@@ -450,6 +462,7 @@ export interface RootRouteChildren {
   LargeCapacityBackpackRoute: typeof LargeCapacityBackpackRoute
   LegalRoute: typeof LegalRoute
   MiniCrossbodyBagRoute: typeof MiniCrossbodyBagRoute
+  NewsletterAdminRoute: typeof NewsletterAdminRoute
   OutdoorHikingBackpackRoute: typeof OutdoorHikingBackpackRoute
   PrivacyRoute: typeof PrivacyRoute
   RefundPolicyRoute: typeof RefundPolicyRoute
@@ -625,6 +638,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MiniCrossbodyBagRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/newsletter-admin': {
+      id: '/newsletter-admin'
+      path: '/newsletter-admin'
+      fullPath: '/newsletter-admin'
+      preLoaderRoute: typeof NewsletterAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/outdoor-hiking-backpack': {
       id: '/outdoor-hiking-backpack'
       path: '/outdoor-hiking-backpack'
@@ -722,6 +742,7 @@ const rootRouteChildren: RootRouteChildren = {
   LargeCapacityBackpackRoute: LargeCapacityBackpackRoute,
   LegalRoute: LegalRoute,
   MiniCrossbodyBagRoute: MiniCrossbodyBagRoute,
+  NewsletterAdminRoute: NewsletterAdminRoute,
   OutdoorHikingBackpackRoute: OutdoorHikingBackpackRoute,
   PrivacyRoute: PrivacyRoute,
   RefundPolicyRoute: RefundPolicyRoute,

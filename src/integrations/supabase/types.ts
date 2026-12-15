@@ -20,6 +20,12 @@ export type Database = {
           discount_code: string | null
           email: string
           id: string
+          marketing_consent_at: string | null
+          marketing_notice_version: string | null
+          marketing_opt_in: boolean
+          shopify_sync_claim_id: string | null
+          shopify_sync_claimed_at: string | null
+          shopify_sync_error_code: string | null
           shopify_synced_at: string | null
           source: string
         }
@@ -29,6 +35,12 @@ export type Database = {
           discount_code?: string | null
           email: string
           id?: string
+          marketing_consent_at?: string | null
+          marketing_notice_version?: string | null
+          marketing_opt_in?: boolean
+          shopify_sync_claim_id?: string | null
+          shopify_sync_claimed_at?: string | null
+          shopify_sync_error_code?: string | null
           shopify_synced_at?: string | null
           source?: string
         }
@@ -37,8 +49,46 @@ export type Database = {
           discount_code?: string | null
           email?: string
           id?: string
+          marketing_consent_at?: string | null
+          marketing_notice_version?: string | null
+          marketing_opt_in?: boolean
+          shopify_sync_claim_id?: string | null
+          shopify_sync_claimed_at?: string | null
+          shopify_sync_error_code?: string | null
           shopify_synced_at?: string | null
           source?: string
+        }
+        Relationships: []
+      }
+      newsletter_owner_reservations: {
+        Row: {
+          email: string
+        }
+        ComputedFields: never
+        Insert: {
+          email: string
+        }
+        Update: {
+          email?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
         }
         Relationships: []
       }
@@ -47,10 +97,61 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      activate_newsletter_owner: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      capture_newsletter_signup: {
+        Args: {
+          _email: string
+          _marketing_opt_in: boolean
+          _notice_version?: string
+          _source: string
+        }
+        Returns: undefined
+      }
+      claim_newsletter_sync: {
+        Args: { _claim_id: string; _limit?: number }
+        Returns: {
+          created_at: string
+          discount_code: string | null
+          email: string
+          id: string
+          marketing_consent_at: string | null
+          marketing_notice_version: string | null
+          marketing_opt_in: boolean
+          shopify_sync_claim_id: string | null
+          shopify_sync_claimed_at: string | null
+          shopify_sync_error_code: string | null
+          shopify_synced_at: string | null
+          source: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "email_subscribers"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      finish_newsletter_sync: {
+        Args: {
+          _claim_id: string
+          _error_code?: string
+          _id: string
+          _success: boolean
+        }
+        Returns: boolean
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "owner"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -177,6 +278,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["owner"],
+    },
   },
 } as const

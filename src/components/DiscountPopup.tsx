@@ -4,7 +4,7 @@ import { z } from "zod";
 
 import { supabase } from "@/integrations/supabase/client";
 import { saveKnownUser, setAdvancedMatching, trackLead } from "@/lib/meta-pixel";
-import { syncEmailSubscriberToShopify } from "@/lib/shopify-customers.functions";
+import { NEWSLETTER_NOTICE, NEWSLETTER_NOTICE_VERSION } from "@/lib/newsletter";
 
 import { useCartStore } from "@/stores/cartStore";
 
@@ -24,6 +24,7 @@ export function DiscountPopup() {
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "saving" | "done">("idle");
   const [copied, setCopied] = useState(false);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const cartItems = useCartStore((s) => s.items);
 
   useEffect(() => {
@@ -41,10 +42,11 @@ export function DiscountPopup() {
     setError(null);
     setStatus("saving");
 
-    const { error: insertError } = await supabase.from("email_subscribers").insert({
-      email: parsed.data.toLowerCase(),
-      source: cartItems.length > 0 ? "discount_popup_with_cart" : "discount_popup",
-      discount_code: DISCOUNT_CODE,
+    const { error: insertError } = await supabase.rpc("capture_newsletter_signup", {
+      _email: parsed.data.toLowerCase(),
+      _source: cartItems.length > 0 ? "discount_popup_with_cart" : "discount_popup",
+      _marketing_opt_in: marketingOptIn,
+      ...(marketingOptIn ? { _notice_version: NEWSLETTER_NOTICE_VERSION } : {}),
     });
 
     // Duplicate email is fine — they still get their code.
@@ -53,12 +55,6 @@ export function DiscountPopup() {
       setStatus("idle");
       return;
     }
-
-    // Push the subscriber into Shopify (customer + marketing consent).
-    // Fire-and-forget: a Shopify hiccup must never withhold the code.
-    void syncEmailSubscriberToShopify({
-      data: { email: parsed.data.toLowerCase(), source: "kazevo-popup" },
-    }).catch(() => undefined);
 
     // Feed the email into Meta advanced matching (hashed) + fire a Lead event.
     saveKnownUser({ em: parsed.data });
@@ -156,8 +152,8 @@ export function DiscountPopup() {
                   Take 10% off
                 </h2>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Drop your email and we'll unlock your discount code instantly — plus early access to
-                  new kazevo colorways.
+                  Drop your email and we'll unlock your discount code instantly. Choose below if you'd
+                  also like news and early access to new kazevo colorways.
                 </p>
                 <input
                   type="email"
@@ -169,6 +165,10 @@ export function DiscountPopup() {
                   aria-label="Email address"
                   className="mt-5 w-full rounded-full border border-input bg-background px-5 py-3 text-sm text-foreground outline-none focus:border-[var(--grape)]"
                 />
+                <label className="mt-4 flex items-start gap-3 text-xs leading-relaxed text-muted-foreground">
+                  <input type="checkbox" checked={marketingOptIn} onChange={(event) => setMarketingOptIn(event.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-primary" />
+                  <span>{NEWSLETTER_NOTICE}</span>
+                </label>
                 {error && <p className="mt-2 text-xs font-medium text-destructive">{error}</p>}
                 <button
                   type="submit"
