@@ -29,6 +29,7 @@ import {
   saveKnownUser,
   setAdvancedMatching,
 } from "@/lib/meta-pixel";
+import { hasPrimaryProduct } from "@/lib/cartRules";
 import { useCartStore } from "@/stores/cartStore";
 import { CookieSettingsLink } from "@/components/CookieConsent";
 
@@ -59,9 +60,7 @@ export const Route = createFileRoute("/checkout")({
 
 function CheckoutPage() {
   const { market } = useMarket();
-  const [hydrated, setHydrated] = useState(
-    () => useCartStore.persist?.hasHydrated?.() ?? false
-  );
+  const [hydrated, setHydrated] = useState(false);
   useEffect(() => {
     if (useCartStore.persist?.hasHydrated?.()) {
       setHydrated(true);
@@ -77,6 +76,12 @@ function CheckoutPage() {
   const updateQuantity = useCartStore((s) => s.updateQuantity);
   const removeItem = useCartStore((s) => s.removeItem);
   const getCheckoutUrl = useCartStore((s) => s.getCheckoutUrl);
+  const syncCart = useCartStore((s) => s.syncCart);
+  const [checkingOut, setCheckingOut] = useState(false);
+
+  useEffect(() => {
+    if (hydrated) void syncCart();
+  }, [hydrated, syncCart]);
 
   const [email, setEmail] = useState("");
   useEffect(() => {
@@ -123,47 +128,56 @@ function CheckoutPage() {
   };
 
   const handleCheckout = async () => {
-    const url = getCheckoutUrl();
-    if (!url) return;
+    if (checkingOut || !getCheckoutUrl()) return;
+    setCheckingOut(true);
+    try {
+      if (!await syncCart()) return;
+      const url = getCheckoutUrl();
+      if (!url) return;
 
-    // Capture the shopper's email before handing off, so we keep them even
-    // if they never finish on Shopify's hosted checkout.
-    const captured = await captureEmail(email);
+      // Capture the shopper's email before handing off, so we keep them even
+      // if they never finish on Shopify's hosted checkout.
+      const captured = await captureEmail(email);
 
-    let checkoutUrl = url;
-    if (captured) {
-      try {
-        const parsedUrl = new URL(url);
-        parsedUrl.searchParams.set("checkout[email]", captured);
-        checkoutUrl = parsedUrl.toString();
-      } catch {
-        /* keep original url */
+      let checkoutUrl = url;
+      if (captured) {
+        try {
+          const parsedUrl = new URL(url);
+          parsedUrl.searchParams.set("checkout[email]", captured);
+          checkoutUrl = parsedUrl.toString();
+        } catch {
+          /* keep original url */
+        }
       }
+
+      if (getCheckoutUrl() !== url) return;
+
+      // One event ID for this checkout, remembered so the server-side
+      // (Shopify CAPI) counterpart can be deduplicated against it.
+      const eventId = newEventId();
+      rememberCheckoutEventId(eventId);
+
+      trackInitiateCheckout(
+        {
+          content_ids: items.map((i) => i.variantId),
+          content_name: items[0]?.product.node.title ?? "kazevo backpack",
+          content_type: "product",
+          currency: "USD",
+          value: subtotal,
+          num_items: totalItems,
+          contents: items.map((i) => ({
+            id: numericId(i.variantId),
+            quantity: i.quantity,
+            item_price: parseFloat(i.price.amount),
+          })),
+        },
+        eventId,
+      );
+
+      window.open(checkoutUrl, "_blank");
+    } finally {
+      setCheckingOut(false);
     }
-
-    // One event ID for this checkout, remembered so the server-side
-    // (Shopify CAPI) counterpart can be deduplicated against it.
-    const eventId = newEventId();
-    rememberCheckoutEventId(eventId);
-
-    trackInitiateCheckout(
-      {
-        content_ids: items.map((i) => i.variantId),
-        content_name: items[0]?.product.node.title ?? "kazevo backpack",
-        content_type: "product",
-        currency: "USD",
-        value: subtotal,
-        num_items: totalItems,
-        contents: items.map((i) => ({
-          id: numericId(i.variantId),
-          quantity: i.quantity,
-          item_price: parseFloat(i.price.amount),
-        })),
-      },
-      eventId,
-    );
-
-    window.open(checkoutUrl, "_blank");
   };
 
 
@@ -344,9 +358,9 @@ function CheckoutPage() {
                 onClick={handleCheckout}
                 size="lg"
                 className="mt-6 w-full rounded-full"
-                disabled={isLoading || isSyncing}
+                disabled={checkingOut || isLoading || isSyncing || !hasPrimaryProduct(items)}
               >
-                {isLoading || isSyncing ? (
+                {checkingOut || isLoading || isSyncing ? (
                   <Loader2 className="h-5 w-5 animate-spin" />
                 ) : (
                   <>

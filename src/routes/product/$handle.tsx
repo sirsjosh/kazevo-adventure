@@ -1,5 +1,5 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
-import { getEnglishPath } from "@/lib/productContent";
+import { getEnglishPath, isAccessoryHandle } from "@/lib/productContent";
 import { useState, useMemo, useEffect, useRef } from "react";
 import { trackViewContent } from "@/lib/meta-pixel";
 import { Loader2, ShoppingBag, ArrowLeft, Mountain } from "lucide-react";
@@ -89,6 +89,7 @@ export const Route = createFileRoute("/product/$handle")({
     };
   },
   loader: async ({ params }) => {
+    if (isAccessoryHandle(params.handle)) throw redirect({ to: "/", statusCode: 301 });
     const englishPath = getEnglishPath(params.handle);
     if (englishPath) throw redirect({ to: englishPath, statusCode: 301 });
     const countryCode = await detectCountry();

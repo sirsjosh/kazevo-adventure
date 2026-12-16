@@ -22,6 +22,7 @@ import { CrossSellOffer } from "@/components/CrossSellOffer";
 import { PreorderCheckoutNotice } from "@/components/PreorderCheckoutNotice";
 import { useMarket } from "@/components/MarketProvider";
 import { formatMoney, getVariantColorName, getVariantImage } from "@/lib/variantImages";
+import { hasPrimaryProduct } from "@/lib/cartRules";
 import { useCartStore } from "@/stores/cartStore";
 
 export function CartDrawer() {
@@ -108,6 +109,7 @@ export function CartDrawer() {
                           variant="ghost"
                           size="icon"
                           className="h-6 w-6"
+                          aria-label={`Remove ${item.product.node.title}`}
                           onClick={() => removeItem(item.variantId)}
                         >
                           <Trash2 className="h-3 w-3" />
@@ -151,9 +153,12 @@ export function CartDrawer() {
                   asChild
                   className="w-full"
                   size="lg"
-                  disabled={items.length === 0 || isLoading || isSyncing}
+                  disabled={!hasPrimaryProduct(items) || isLoading || isSyncing}
                 >
-                  <Link to="/checkout" onClick={() => setDrawerOpen(false)}>
+                  <Link to="/checkout" aria-disabled={!hasPrimaryProduct(items) || isLoading || isSyncing} onClick={(event) => {
+                    if (!hasPrimaryProduct(items) || isLoading || isSyncing) event.preventDefault();
+                    else setDrawerOpen(false);
+                  }}>
                     {isLoading || isSyncing ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
                     ) : (

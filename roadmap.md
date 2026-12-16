@@ -18,3 +18,5 @@
 
 - [x] Dedicated pages for the six new products; photo follows the selected colour (checked in the browser)
 - [ ] Add size, weight and material to the six new pages — waits on Josh's supplier details
+
+- [x] Enforce add-on-only restrictions in offers, cart writes, saved carts, checkout and direct product links (15 regression tests and shopper browser checks passed; Shopify cart writes and checkout destination stubbed).

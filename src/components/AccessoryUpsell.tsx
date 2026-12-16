@@ -11,6 +11,7 @@ import {
   getVariantColorValue,
   getVariantDotColor,
 } from "@/lib/variantImages";
+import { hasPrimaryProduct } from "@/lib/cartRules";
 import { useCartStore } from "@/stores/cartStore";
 
 interface AccessoryUpsellProps {
@@ -80,6 +81,12 @@ function AccessoryCard({
   const [picking, setPicking] = useState(false);
   const [selectedVariantId, setSelectedVariantId] = useState<string | null>(null);
   const addItem = useCartStore((s) => s.addItem);
+  const hasMainProduct = useCartStore((s) => hasPrimaryProduct(s.items));
+  const cartBusy = useCartStore((s) => s.isLoading || s.isSyncing);
+
+  useEffect(() => {
+    setAdded(false);
+  }, [selectedVariantId, hasMainProduct]);
 
   useEffect(() => {
     let cancelled = false;
@@ -111,11 +118,11 @@ function AccessoryCard({
     : null;
 
   const handleAdd = async () => {
-    if (!selected) return;
+    if (!selected || !hasMainProduct) return;
     setAdding(true);
     try {
       const img = selected.image?.url ?? image;
-      await addItem({
+      const succeeded = await addItem({
         product: { node: product },
         variantId: selected.id,
         variantTitle: selected.title,
@@ -124,7 +131,7 @@ function AccessoryCard({
         selectedOptions: selected.selectedOptions,
         ...(img ? { imageUrl: img } : {}),
       });
-      setAdded(true);
+      setAdded(succeeded);
     } finally {
       setAdding(false);
     }
@@ -172,6 +179,7 @@ function AccessoryCard({
         <div className="flex flex-1 flex-col p-4">
           <p className="font-display text-base font-black leading-snug">{name}</p>
           <p className="mt-1 text-sm text-muted-foreground">{accessory.pitch}</p>
+          {!hasMainProduct && <p className="mt-2 text-sm font-semibold text-primary">Add a main product first to complete your kit.</p>}
           {!singleVariant && (
             <div className="mt-3">
               <p className="mb-1.5 text-xs text-muted-foreground">
@@ -185,10 +193,10 @@ function AccessoryCard({
             <Button
               size="sm"
               onClick={handleAdd}
-              disabled={adding || !selected || !selected.availableForSale}
+              disabled={!hasMainProduct || cartBusy || adding || !selected || !selected.availableForSale}
               className="rounded-full px-4"
             >
-              {adding ? (
+              {!hasMainProduct ? "Add a main product first" : adding ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : added ? (
                 <>
@@ -232,7 +240,9 @@ function AccessoryCard({
 
         <div className="mt-1.5 flex items-center justify-between gap-2">
           <span className="text-sm font-semibold">{price}</span>
-          {added ? (
+          {!hasMainProduct ? (
+            <span className="text-xs font-semibold text-primary">Add a main product first</span>
+          ) : added ? (
             <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
               <Check className="h-3.5 w-3.5" />
               Added
@@ -241,10 +251,10 @@ function AccessoryCard({
             <Button
               size="sm"
               onClick={handleAdd}
-              disabled={adding || !selected || !selected.availableForSale}
+              disabled={!hasMainProduct || cartBusy || adding || !selected || !selected.availableForSale}
               className="h-8 rounded-full px-3 text-xs"
             >
-              {adding ? (
+              {!hasMainProduct ? "Add a main product first" : adding ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
               ) : !selected ? (
                 "Pick a colour"
@@ -257,6 +267,7 @@ function AccessoryCard({
               size="sm"
               variant="outline"
               onClick={() => setPicking(true)}
+              disabled={!hasMainProduct || cartBusy}
               className="h-8 rounded-full px-3 text-xs"
             >
               <Plus className="mr-1 h-3.5 w-3.5" />

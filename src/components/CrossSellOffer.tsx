@@ -73,7 +73,7 @@ export function CrossSellOffer({ handles, layout = "panel" }: CrossSellOfferProp
     setAdding(true);
     try {
       const img = selected.image?.url ?? image;
-      await addItem({
+      const succeeded = await addItem({
         product: { node: product },
         variantId: selected.id,
         variantTitle: selected.title,
@@ -82,6 +82,7 @@ export function CrossSellOffer({ handles, layout = "panel" }: CrossSellOfferProp
         selectedOptions: selected.selectedOptions,
         ...(img ? { imageUrl: img } : {}),
       });
+      if (!succeeded) return;
       setAdded(true);
       if (layout === "panel") {
         setTimeout(() => {

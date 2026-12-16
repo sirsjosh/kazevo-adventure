@@ -13,6 +13,7 @@ import {
 
 import { trackAddToCart } from "@/lib/meta-pixel";
 import { isAccessoryHandle } from "@/lib/productContent";
+import { canAddCartItem, hasPrimaryProduct } from "@/lib/cartRules";
 import { readClientCountry } from "@/lib/market";
 
 
@@ -36,11 +37,11 @@ interface CartStore {
   isLoading: boolean;
   isSyncing: boolean;
   isDrawerOpen: boolean;
-  addItem: (item: Omit<CartItem, "lineId">) => Promise<void>;
+  addItem: (item: Omit<CartItem, "lineId">) => Promise<boolean>;
   updateQuantity: (variantId: string, quantity: number) => Promise<void>;
   removeItem: (variantId: string) => Promise<void>;
   clearCart: () => void;
-  syncCart: () => Promise<void>;
+  syncCart: () => Promise<boolean>;
   getCheckoutUrl: () => string | null;
   setDrawerOpen: (open: boolean) => void;
 }
@@ -57,7 +58,8 @@ export const useCartStore = create<CartStore>()(
       isDrawerOpen: false,
 
       addItem: async (item) => {
-        const { items, cartId, clearCart } = get();
+        const { items, cartId, clearCart, isLoading, isSyncing } = get();
+        if (isLoading || isSyncing || !canAddCartItem(items, item.product.node.handle)) return false;
         const existingItem = items.find((i) => i.variantId === item.variantId);
         const countryCode = readClientCountry();
 
@@ -83,7 +85,7 @@ export const useCartStore = create<CartStore>()(
             const newQuantity = existingItem.quantity + item.quantity;
             if (!existingItem.lineId) {
               console.error("Cannot update quantity for item without lineId:", existingItem);
-              return;
+              return false;
             }
             const result = await updateShopifyCartLine(
               cartId,
@@ -134,8 +136,10 @@ export const useCartStore = create<CartStore>()(
               quantity: item.quantity,
             });
           }
+          return succeeded;
         } catch (error) {
           console.error("Failed to add item:", error);
+          return false;
         } finally {
           set({ isLoading: false });
         }
@@ -150,7 +154,7 @@ export const useCartStore = create<CartStore>()(
 
         const { items, cartId, clearCart } = get();
         const item = items.find((i) => i.variantId === variantId);
-        if (!item?.lineId || !cartId) return;
+        if (!item?.lineId || !cartId || !canAddCartItem(items, item.product.node.handle)) return;
 
         const countryCode = readClientCountry();
         set({ isLoading: true });
@@ -215,15 +219,20 @@ export const useCartStore = create<CartStore>()(
 
       clearCart: () => set({ items: [], cartId: null, checkoutUrl: null, countryCode: null }),
       getCheckoutUrl: () => {
-        const url = get().checkoutUrl;
-        return url ? formatCheckoutUrl(url) : null;
+        const { checkoutUrl: url, items, isLoading, isSyncing } = get();
+        return url && hasPrimaryProduct(items) && !isLoading && !isSyncing ? formatCheckoutUrl(url) : null;
       },
 
       setDrawerOpen: (open) => set({ isDrawerOpen: open }),
 
       syncCart: async () => {
         const { cartId, isSyncing, clearCart, countryCode: storedCountry } = get();
-        if (!cartId || isSyncing) return;
+        if (isSyncing || get().isLoading) return false;
+        if (get().items.length > 0 && !hasPrimaryProduct(get().items)) {
+          clearCart();
+          return false;
+        }
+        if (!cartId) return false;
 
         const countryCode = readClientCountry();
         // A Shopify cart is locked to the currency/market it was created in.
@@ -231,32 +240,37 @@ export const useCartStore = create<CartStore>()(
         // created in the new market on the next add-to-cart.
         if (storedCountry && storedCountry !== countryCode) {
           clearCart();
-          return;
+          return false;
         }
 
         set({ isSyncing: true });
         try {
           const data = await getShopifyCart(cartId, countryCode);
-          if (!data) return;
+          if (!data) return false;
           const cart = data?.data?.cart;
           if (!cart || cart.totalQuantity === 0) {
             clearCart();
-            return;
+            return false;
           }
           // Refresh prices/quantities from Shopify so stale persisted carts show current pricing
           const byVariant = new Map(
             cart.lines.edges.map((e) => [e.node.merchandise.id, e.node])
           );
-          set({
-            items: get().items.map((i) => {
-              const line = byVariant.get(i.variantId);
-              return line
-                ? { ...i, price: line.merchandise.price, quantity: line.quantity, lineId: line.id }
-                : i;
-            }),
+          const refreshedItems = get().items.flatMap((i) => {
+            const line = byVariant.get(i.variantId);
+            return line && line.quantity > 0
+              ? [{ ...i, price: line.merchandise.price, quantity: line.quantity, lineId: line.id }]
+              : [];
           });
+          if (!hasPrimaryProduct(refreshedItems)) {
+            clearCart();
+            return false;
+          }
+          set({ items: refreshedItems });
+          return true;
         } catch (error) {
           console.error("Failed to sync cart with Shopify:", error);
+          return false;
         } finally {
 
           set({ isSyncing: false });
