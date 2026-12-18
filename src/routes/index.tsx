@@ -26,7 +26,21 @@ import { fetchShopifyProducts, getVariantSaleInfo, type ShopifyProduct } from "@
 import { formatMoney, getVariantImage } from "@/lib/variantImages";
 import { isSoldOut, isPreorderClosed, isPreorderActive } from "@/lib/stock";
 import { detectCountry } from "@/lib/market";
+import { orderCatalog } from "@/lib/catalogOrder";
 import { useMarket } from "@/components/MarketProvider";
+
+/** Newest products, shown right after the Outdoor and Mini in the shop grid (newest first). */
+const NEW_PRODUCT_KEYS = [
+  "bee-hiking-cycling-backpack",
+  "colour-block-hiking-backpack",
+  "womens-lightweight-hiking-backpack",
+  "multifunction-trail-backpack",
+  "stylish-hiking-commuter-backpack",
+  "large-gym-travel-bag",
+  "colour-block-waist-chest-bag",
+  "foldable-dumpling-crossbody-bag",
+  "small-underarm-shoulder-bag",
+] as const;
 
 /** Products that have their own dedicated marketing page. */
 const DEDICATED_PAGES = [
@@ -275,7 +289,12 @@ function Landing() {
   const { countryCode, market } = useMarket();
   const [allProducts, setProducts] = useState<ShopifyProduct[]>(loaderProducts);
   // Accessories (pencil case, thermos, bottle) are upsell-only: never in the grid.
-  const products = allProducts.filter((p) => !isAccessoryHandle(p.node.handle));
+  // Outdoor first, Mini second, then the newest products, then everything else.
+  const products = orderCatalog(
+    allProducts.filter((p) => !isAccessoryHandle(p.node.handle)),
+    [OUTDOOR_HANDLE, MINI_HANDLE],
+    NEW_PRODUCT_KEYS.map((key) => productPages[key].handle),
+  );
 
   // Prices/variants can change in Shopify after this page was rendered/cached,
   // so always refresh from the Storefront API on the client.
