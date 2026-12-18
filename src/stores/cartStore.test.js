@@ -79,3 +79,13 @@ test("verified mixed carts remain available for checkout", async () => {
   expect(await useCartStore.getState().syncCart()).toBe(true);
   expect(useCartStore.getState().getCheckoutUrl()).toBe("https://shop.test/checkout");
 });
+
+test("a cart refresh blocks writes until it finishes, then adding succeeds", async () => {
+  useCartStore.setState({ items: [bag], cartId: "cart", isSyncing: true });
+  expect(await useCartStore.getState().addItem(accessory)).toBe(false);
+  expect(writes).toBe(0);
+  useCartStore.setState({ isSyncing: false });
+  expect(await useCartStore.getState().addItem(accessory)).toBe(true);
+  expect(writes).toBe(1);
+  expect(useCartStore.getState().items).toHaveLength(2);
+});

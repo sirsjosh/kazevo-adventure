@@ -31,6 +31,7 @@ export function CrossSellOffer({ handles, layout = "panel" }: CrossSellOfferProp
   const [picking, setPicking] = useState(false);
   const [selectedVariantId, setSelectedVariantId] = useState<string | null>(null);
   const addItem = useCartStore((s) => s.addItem);
+  const cartBusy = useCartStore((s) => s.isLoading || s.isSyncing);
 
   const dismissKey = pair ? `kazevo-crosssell-dismissed:${pair.partnerHandle}` : "";
 
@@ -174,7 +175,7 @@ export function CrossSellOffer({ handles, layout = "panel" }: CrossSellOfferProp
               <div className="mt-5 flex flex-wrap gap-3">
                 <Button
                   onClick={handleAdd}
-                  disabled={adding || !selected || !selected.availableForSale}
+                  disabled={cartBusy || adding || !selected || !selected.availableForSale}
                   className="rounded-full px-6"
                 >
                   {adding ? (
@@ -254,7 +255,7 @@ export function CrossSellOffer({ handles, layout = "panel" }: CrossSellOfferProp
               <Button
                 size="sm"
                 onClick={handleAdd}
-                disabled={adding || !selected || !selected.availableForSale}
+                disabled={cartBusy || adding || !selected || !selected.availableForSale}
                 className="h-8 rounded-full px-3 text-xs"
               >
                 {adding ? (

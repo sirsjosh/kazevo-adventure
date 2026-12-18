@@ -109,7 +109,7 @@ function ProductDetail() {
   };
   const { market } = useMarket();
   const addItem = useCartStore((state) => state.addItem);
-  const isLoading = useCartStore((state) => state.isLoading);
+  const isLoading = useCartStore((state) => state.isLoading || state.isSyncing);
 
   const variants = product.variants.edges.map((edge) => edge.node);
   const options = product.options;

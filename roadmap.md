@@ -20,3 +20,5 @@
 - [ ] Add size, weight and material to the six new pages — waits on Josh's supplier details
 
 - [x] Enforce add-on-only restrictions in offers, cart writes, saved carts, checkout and direct product links (15 regression tests and shopper browser checks passed; Shopify cart writes and checkout destination stubbed).
+
+- [ ] Verify and fix silent purchase clicks during cart refresh, including product pages, catalog cards and paired offers.

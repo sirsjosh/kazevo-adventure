@@ -13,7 +13,7 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const addItem = useCartStore((state) => state.addItem);
-  const isLoading = useCartStore((state) => state.isLoading);
+  const isLoading = useCartStore((state) => state.isLoading || state.isSyncing);
   const [selectedVariant] = useState(product.node.variants.edges[0]?.node);
 
   const handleAddToCart = async (e: React.MouseEvent) => {

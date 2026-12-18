@@ -232,7 +232,7 @@ function KazevoSlingPage() {
   const selectedVariant = variants[active];
 
   const addItem = useCartStore((state) => state.addItem);
-  const isLoading = useCartStore((state) => state.isLoading);
+  const isLoading = useCartStore((state) => state.isLoading || state.isSyncing);
 
   const viewContentSent = useRef(false);
   useEffect(() => {
