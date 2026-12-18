@@ -130,6 +130,10 @@ export const colorDotMap: Record<string, string> = {
   "almond yellow": "oklch(0.87 0.1 90)",
   "brick red": "oklch(0.52 0.15 35)",
   "silver": "oklch(0.8 0.005 285)",
+  // Colour-block hiking backpack
+  "caramel turmeric": "oklch(0.45 0.09 40)",
+  "ink black moss green": "oklch(0.3 0.04 150)",
+  "misty purple deep violet": "oklch(0.55 0.15 300)",
 };
 
 

@@ -131,6 +131,21 @@ const DEDICATED_PAGES = [
     to: "/multifunction-trail-backpack",
     title: productPages["multifunction-trail-backpack"].name,
   },
+  {
+    handle: productPages["bee-hiking-cycling-backpack"].handle,
+    to: "/bee-hiking-cycling-backpack",
+    title: productPages["bee-hiking-cycling-backpack"].name,
+  },
+  {
+    handle: productPages["colour-block-hiking-backpack"].handle,
+    to: "/colour-block-hiking-backpack",
+    title: productPages["colour-block-hiking-backpack"].name,
+  },
+  {
+    handle: productPages["womens-lightweight-hiking-backpack"].handle,
+    to: "/womens-lightweight-hiking-backpack",
+    title: productPages["womens-lightweight-hiking-backpack"].name,
+  },
 ] as const;
 
 

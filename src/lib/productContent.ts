@@ -2010,6 +2010,226 @@ export const productPages = {
       "A lightweight, multifunction trail-style backpack in colour-block tones for hiking, travel and trips. Four colourways. Free worldwide shipping.",
     fallbackImage: `${CDN}/0001-6093895640371756120.png?v=1797336271&width=1200`,
   },
+
+  "bee-hiking-cycling-backpack": {
+    path: "/bee-hiking-cycling-backpack",
+    handle: "kazevo-lightweight-bee-hiking-cycling-backpack",
+    name: "Kazevo Lightweight Bee Hiking Cycling Backpack",
+    eyebrow: "Hike · Cycle · Gym",
+    headline: ["kazevo", "lightweight bee", "cycling backpack"],
+    intro:
+      "A lightweight bee-design backpack in five bright colours, made for hiking and cycling — and just as happy at the gym or on a trip.",
+    bullets: ["Bee-themed design", "Lightweight build", "For cycling, gym and travel", "Five colours"],
+    benefits: [
+      {
+        title: "Built light",
+        body: "A lightweight build that stays out of your way on the bike and on the trail.",
+      },
+      {
+        title: "The bee design",
+        body: "A slim, rounded shape in one bold colour — a pack that's easy to spot.",
+      },
+      {
+        title: "Cord lacing up front",
+        body: "Elastic cord across the front panel gives you somewhere to tuck a layer.",
+      },
+      {
+        title: "Front zip pocket",
+        body: "A zipped pocket on the front for the things you want quickly.",
+      },
+      {
+        title: "Five colours",
+        body: "Yellow, Purple, Green, Grey and Black.",
+      },
+      {
+        title: "Free worldwide shipping",
+        body: "Ships free anywhere we deliver, backed by our 30-day return policy.",
+      },
+    ],
+    benefitsHeading: "A small pack with a lot of buzz",
+    benefitsSub: "A lightweight bee-design backpack for hiking, cycling, the gym and travel.",
+    specs: [
+      ["Style", "Bee-design hiking and cycling backpack"],
+      ["Closure", "Zip"],
+      ["Colours", "Yellow, Purple, Green, Grey, Black"],
+      ["Best for", "Hiking, cycling, gym, travel"],
+      ["Shipping", "Free worldwide"],
+    ],
+    faqs: [
+      {
+        q: "What is it best for?",
+        a: "Hiking and cycling first — it's a lightweight pack that also suits the gym and travel.",
+      },
+      {
+        q: "Which colours does it come in?",
+        a: "Yellow, Purple, Green, Grey and Black. Tap a colour on this page to see that exact bag.",
+      },
+      {
+        q: "How long does delivery take?",
+        a: "Orders are processed in 1–3 business days. Delivery is usually 7–12 business days to the United States, 8–15 to Canada and 10–20 to other international destinations. Shipping is free worldwide.",
+      },
+      {
+        q: "Can I return it?",
+        a: "Yes — we have a 30-day return policy. Email info@solarah.net to start a return; the full conditions are on our refund policy page.",
+      },
+    ],
+    ctaHeadline: "Light pack. Bright ride.",
+    ctaSub: "Free worldwide shipping on every Kazevo Lightweight Bee Hiking Cycling Backpack.",
+    title: "Kazevo Lightweight Bee Hiking & Cycling Backpack",
+    description:
+      "A lightweight bee-design backpack for hiking, cycling, the gym and travel. Five colours: Yellow, Purple, Green, Grey, Black. Free worldwide shipping.",
+    fallbackImage: `${CDN}/0001-7224299460513553565.png?v=1797601788&width=1200`,
+  },
+
+  "colour-block-hiking-backpack": {
+    path: "/colour-block-hiking-backpack",
+    handle: "kazevo-colour-block-lightweight-hiking-backpack-2",
+    name: "Kazevo Colour-Block Lightweight Hiking Backpack",
+    eyebrow: "Hike · Mountain · Travel",
+    headline: ["kazevo", "colour-block", "hiking backpack"],
+    intro:
+      "A lightweight colour-block backpack for hiking, mountain trips and travel, in three two-tone colourways.",
+    bullets: ["Colour-block design", "Lightweight build", "Multi-functional use", "For hiking and travel"],
+    benefits: [
+      {
+        title: "Two tones, one pack",
+        body: "Each colourway pairs a deep main colour with a bright contrast panel.",
+      },
+      {
+        title: "Light on the climb",
+        body: "A lightweight build keeps the pack itself from adding to the load.",
+      },
+      {
+        title: "Made to multitask",
+        body: "Multi-functional by design — it moves from a hike to a mountain trip to a city break.",
+      },
+      {
+        title: "Cord lacing up front",
+        body: "Crossed elastic cord on the front panel holds a layer you've just taken off.",
+      },
+      {
+        title: "Easy to keep clean",
+        body: "Spot clean with a damp cloth.",
+      },
+      {
+        title: "Free worldwide shipping",
+        body: "Ships free anywhere we deliver, backed by our 30-day return policy.",
+      },
+    ],
+    benefitsHeading: "Colour that goes uphill",
+    benefitsSub: "A lightweight, multi-functional backpack for hiking, mountain trips and travel.",
+    specs: [
+      ["Style", "Colour-block hiking backpack"],
+      ["Closure", "Zip"],
+      ["Colours", "Caramel Turmeric, Ink Black Moss Green, Misty Purple Deep Violet"],
+      ["Best for", "Hiking, mountain trips, travel"],
+      ["Care", "Spot clean with a damp cloth"],
+      ["Shipping", "Free worldwide"],
+    ],
+    faqs: [
+      {
+        q: "What is it best for?",
+        a: "Hiking, mountain trips and travel — it's a lightweight, multi-functional pack.",
+      },
+      {
+        q: "Which colours does it come in?",
+        a: "Caramel Turmeric, Ink Black Moss Green and Misty Purple Deep Violet. Tap a colour on this page to see that exact bag.",
+      },
+      {
+        q: "How do I clean it?",
+        a: "Spot clean with a damp cloth.",
+      },
+      {
+        q: "How long does delivery take?",
+        a: "Orders are processed in 1–3 business days. Delivery is usually 7–12 business days to the United States, 8–15 to Canada and 10–20 to other international destinations. Shipping is free worldwide.",
+      },
+      {
+        q: "Can I return it?",
+        a: "Yes — we have a 30-day return policy. Email info@solarah.net to start a return; the full conditions are on our refund policy page.",
+      },
+    ],
+    ctaHeadline: "Two tones. One trail.",
+    ctaSub: "Free worldwide shipping on every Kazevo Colour-Block Lightweight Hiking Backpack.",
+    title: "Kazevo Colour-Block Lightweight Hiking Backpack",
+    description:
+      "A lightweight, multi-functional colour-block backpack for hiking, mountain trips and travel. Three two-tone colourways. Free worldwide shipping.",
+    fallbackImage: `${CDN}/0001-5971172864971247256.png?v=1797601327&width=1200`,
+  },
+
+  "womens-lightweight-hiking-backpack": {
+    path: "/womens-lightweight-hiking-backpack",
+    handle: "kazevo-womens-lightweight-hiking-backpack",
+    name: "Kazevo Women's Lightweight Hiking Backpack",
+    eyebrow: "Hike · Travel · Commute",
+    headline: ["kazevo", "women's lightweight", "hiking backpack"],
+    intro:
+      "A lightweight backpack for women in five soft colour-block tones — made for hiking and mountain trips, and easy to carry on a commute.",
+    bullets: ["Lightweight build", "For hiking and mountain trips", "Works for travel and commuting", "Five colours"],
+    benefits: [
+      {
+        title: "Light to carry",
+        body: "A lightweight build for long days on your feet.",
+      },
+      {
+        title: "Trail to train",
+        body: "Made for hiking and mountain trips, and it works just as well for travel and commuting.",
+      },
+      {
+        title: "Mesh front pocket",
+        body: "A stretch-cord mesh pocket on the front for things you want to see and grab.",
+      },
+      {
+        title: "Five soft colours",
+        body: "Purple, Green, Blue, Khaki and Grey.",
+      },
+      {
+        title: "Easy to keep clean",
+        body: "Spot clean with a damp cloth.",
+      },
+      {
+        title: "Free worldwide shipping",
+        body: "Ships free anywhere we deliver, backed by our 30-day return policy.",
+      },
+    ],
+    benefitsHeading: "Soft colours, proper pack",
+    benefitsSub: "A lightweight women's backpack for hiking, travel and commuting.",
+    specs: [
+      ["Style", "Women's hiking backpack"],
+      ["Closure", "Zip"],
+      ["Colours", "Purple, Green, Blue, Khaki, Grey"],
+      ["Best for", "Hiking, mountain trips, travel, commuting"],
+      ["Care", "Spot clean with a damp cloth"],
+      ["Shipping", "Free worldwide"],
+    ],
+    faqs: [
+      {
+        q: "What is it best for?",
+        a: "Hiking and mountain trips, and it also works for travel and commuting.",
+      },
+      {
+        q: "Which colours does it come in?",
+        a: "Purple, Green, Blue, Khaki and Grey. Tap a colour on this page to see that exact bag.",
+      },
+      {
+        q: "How do I clean it?",
+        a: "Spot clean with a damp cloth.",
+      },
+      {
+        q: "How long does delivery take?",
+        a: "Orders are processed in 1–3 business days. Delivery is usually 7–12 business days to the United States, 8–15 to Canada and 10–20 to other international destinations. Shipping is free worldwide.",
+      },
+      {
+        q: "Can I return it?",
+        a: "Yes — we have a 30-day return policy. Email info@solarah.net to start a return; the full conditions are on our refund policy page.",
+      },
+    ],
+    ctaHeadline: "Pack light. Go far.",
+    ctaSub: "Free worldwide shipping on every Kazevo Women's Lightweight Hiking Backpack.",
+    title: "Kazevo Women's Lightweight Hiking Backpack | Five Colours",
+    description:
+      "A lightweight women's backpack for hiking, mountain trips, travel and commuting. Five colours: Purple, Green, Blue, Khaki, Grey. Free worldwide shipping.",
+    fallbackImage: `${CDN}/0001-5125622034712607327.png?v=1797600732&width=1200`,
+  },
 } satisfies Record<string, ProductPageContent>;
 
 export type ProductPageKey = keyof typeof productPages;
@@ -2225,6 +2445,9 @@ const accessoryMatchesByPath: Record<string, AccessoryId[]> = {
   "/large-gym-travel-bag": ["thermos", "tumbler", "bottle"],
   "/colour-block-waist-chest-bag": ["bottle"],
   "/foldable-dumpling-crossbody-bag": ["bottle"],
+  "/bee-hiking-cycling-backpack": ["thermos", "tumbler", "bottle"],
+  "/colour-block-hiking-backpack": ["thermos", "tumbler", "bottle"],
+  "/womens-lightweight-hiking-backpack": ["thermos", "tumbler", "bottle"],
   "/small-underarm-shoulder-bag": [],
 
   // Fashion / match-day bags: no accessory pairs well, keep the page clean.

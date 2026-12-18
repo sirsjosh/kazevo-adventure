@@ -10,11 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BeeHikingCyclingBackpackRouteImport } from './routes/bee-hiking-cycling-backpack'
 import { Route as BogeWadeSchoolBackpackRouteImport } from './routes/boge-wade-school-backpack'
 import { Route as CanvasToteBagRouteImport } from './routes/canvas-tote-bag'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ClearPvcBackpackRouteImport } from './routes/clear-pvc-backpack'
 import { Route as ColorBlockKidsBackpackRouteImport } from './routes/color-block-kids-backpack'
+import { Route as ColourBlockHikingBackpackRouteImport } from './routes/colour-block-hiking-backpack'
 import { Route as ColourBlockWaistChestBagRouteImport } from './routes/colour-block-waist-chest-bag'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CorduroyToteBagRouteImport } from './routes/corduroy-tote-bag'
@@ -47,6 +49,7 @@ import { Route as SmallUnderarmShoulderBagRouteImport } from './routes/small-und
 import { Route as StylishHikingCommuterBackpackRouteImport } from './routes/stylish-hiking-commuter-backpack'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as UltraLightKidsBackpackRouteImport } from './routes/ultra-light-kids-backpack'
+import { Route as WomensLightweightHikingBackpackRouteImport } from './routes/womens-lightweight-hiking-backpack'
 import { Route as BlogChoosingAnUltralightBackpackRouteImport } from './routes/blog/choosing-an-ultralight-backpack'
 import { Route as ProductHandleRouteImport } from './routes/product/$handle'
 
@@ -55,6 +58,12 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BeeHikingCyclingBackpackRoute =
+  BeeHikingCyclingBackpackRouteImport.update({
+    id: '/bee-hiking-cycling-backpack',
+    path: '/bee-hiking-cycling-backpack',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BogeWadeSchoolBackpackRoute = BogeWadeSchoolBackpackRouteImport.update({
   id: '/boge-wade-school-backpack',
   path: '/boge-wade-school-backpack',
@@ -80,6 +89,12 @@ const ColorBlockKidsBackpackRoute = ColorBlockKidsBackpackRouteImport.update({
   path: '/color-block-kids-backpack',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ColourBlockHikingBackpackRoute =
+  ColourBlockHikingBackpackRouteImport.update({
+    id: '/colour-block-hiking-backpack',
+    path: '/colour-block-hiking-backpack',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ColourBlockWaistChestBagRoute =
   ColourBlockWaistChestBagRouteImport.update({
     id: '/colour-block-waist-chest-bag',
@@ -247,6 +262,12 @@ const UltraLightKidsBackpackRoute = UltraLightKidsBackpackRouteImport.update({
   path: '/ultra-light-kids-backpack',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WomensLightweightHikingBackpackRoute =
+  WomensLightweightHikingBackpackRouteImport.update({
+    id: '/womens-lightweight-hiking-backpack',
+    path: '/womens-lightweight-hiking-backpack',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogChoosingAnUltralightBackpackRoute =
   BlogChoosingAnUltralightBackpackRouteImport.update({
     id: '/blog/choosing-an-ultralight-backpack',
@@ -261,11 +282,13 @@ const ProductHandleRoute = ProductHandleRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bee-hiking-cycling-backpack': typeof BeeHikingCyclingBackpackRoute
   '/boge-wade-school-backpack': typeof BogeWadeSchoolBackpackRoute
   '/canvas-tote-bag': typeof CanvasToteBagRoute
   '/checkout': typeof CheckoutRoute
   '/clear-pvc-backpack': typeof ClearPvcBackpackRoute
   '/color-block-kids-backpack': typeof ColorBlockKidsBackpackRoute
+  '/colour-block-hiking-backpack': typeof ColourBlockHikingBackpackRoute
   '/colour-block-waist-chest-bag': typeof ColourBlockWaistChestBagRoute
   '/contact': typeof ContactRoute
   '/corduroy-tote-bag': typeof CorduroyToteBagRoute
@@ -298,16 +321,19 @@ export interface FileRoutesByFullPath {
   '/stylish-hiking-commuter-backpack': typeof StylishHikingCommuterBackpackRoute
   '/terms': typeof TermsRoute
   '/ultra-light-kids-backpack': typeof UltraLightKidsBackpackRoute
+  '/womens-lightweight-hiking-backpack': typeof WomensLightweightHikingBackpackRoute
   '/blog/choosing-an-ultralight-backpack': typeof BlogChoosingAnUltralightBackpackRoute
   '/product/$handle': typeof ProductHandleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bee-hiking-cycling-backpack': typeof BeeHikingCyclingBackpackRoute
   '/boge-wade-school-backpack': typeof BogeWadeSchoolBackpackRoute
   '/canvas-tote-bag': typeof CanvasToteBagRoute
   '/checkout': typeof CheckoutRoute
   '/clear-pvc-backpack': typeof ClearPvcBackpackRoute
   '/color-block-kids-backpack': typeof ColorBlockKidsBackpackRoute
+  '/colour-block-hiking-backpack': typeof ColourBlockHikingBackpackRoute
   '/colour-block-waist-chest-bag': typeof ColourBlockWaistChestBagRoute
   '/contact': typeof ContactRoute
   '/corduroy-tote-bag': typeof CorduroyToteBagRoute
@@ -340,17 +366,20 @@ export interface FileRoutesByTo {
   '/stylish-hiking-commuter-backpack': typeof StylishHikingCommuterBackpackRoute
   '/terms': typeof TermsRoute
   '/ultra-light-kids-backpack': typeof UltraLightKidsBackpackRoute
+  '/womens-lightweight-hiking-backpack': typeof WomensLightweightHikingBackpackRoute
   '/blog/choosing-an-ultralight-backpack': typeof BlogChoosingAnUltralightBackpackRoute
   '/product/$handle': typeof ProductHandleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/bee-hiking-cycling-backpack': typeof BeeHikingCyclingBackpackRoute
   '/boge-wade-school-backpack': typeof BogeWadeSchoolBackpackRoute
   '/canvas-tote-bag': typeof CanvasToteBagRoute
   '/checkout': typeof CheckoutRoute
   '/clear-pvc-backpack': typeof ClearPvcBackpackRoute
   '/color-block-kids-backpack': typeof ColorBlockKidsBackpackRoute
+  '/colour-block-hiking-backpack': typeof ColourBlockHikingBackpackRoute
   '/colour-block-waist-chest-bag': typeof ColourBlockWaistChestBagRoute
   '/contact': typeof ContactRoute
   '/corduroy-tote-bag': typeof CorduroyToteBagRoute
@@ -383,6 +412,7 @@ export interface FileRoutesById {
   '/stylish-hiking-commuter-backpack': typeof StylishHikingCommuterBackpackRoute
   '/terms': typeof TermsRoute
   '/ultra-light-kids-backpack': typeof UltraLightKidsBackpackRoute
+  '/womens-lightweight-hiking-backpack': typeof WomensLightweightHikingBackpackRoute
   '/blog/choosing-an-ultralight-backpack': typeof BlogChoosingAnUltralightBackpackRoute
   '/product/$handle': typeof ProductHandleRoute
 }
@@ -390,11 +420,13 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/bee-hiking-cycling-backpack'
     | '/boge-wade-school-backpack'
     | '/canvas-tote-bag'
     | '/checkout'
     | '/clear-pvc-backpack'
     | '/color-block-kids-backpack'
+    | '/colour-block-hiking-backpack'
     | '/colour-block-waist-chest-bag'
     | '/contact'
     | '/corduroy-tote-bag'
@@ -427,16 +459,19 @@ export interface FileRouteTypes {
     | '/stylish-hiking-commuter-backpack'
     | '/terms'
     | '/ultra-light-kids-backpack'
+    | '/womens-lightweight-hiking-backpack'
     | '/blog/choosing-an-ultralight-backpack'
     | '/product/$handle'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/bee-hiking-cycling-backpack'
     | '/boge-wade-school-backpack'
     | '/canvas-tote-bag'
     | '/checkout'
     | '/clear-pvc-backpack'
     | '/color-block-kids-backpack'
+    | '/colour-block-hiking-backpack'
     | '/colour-block-waist-chest-bag'
     | '/contact'
     | '/corduroy-tote-bag'
@@ -469,16 +504,19 @@ export interface FileRouteTypes {
     | '/stylish-hiking-commuter-backpack'
     | '/terms'
     | '/ultra-light-kids-backpack'
+    | '/womens-lightweight-hiking-backpack'
     | '/blog/choosing-an-ultralight-backpack'
     | '/product/$handle'
   id:
     | '__root__'
     | '/'
+    | '/bee-hiking-cycling-backpack'
     | '/boge-wade-school-backpack'
     | '/canvas-tote-bag'
     | '/checkout'
     | '/clear-pvc-backpack'
     | '/color-block-kids-backpack'
+    | '/colour-block-hiking-backpack'
     | '/colour-block-waist-chest-bag'
     | '/contact'
     | '/corduroy-tote-bag'
@@ -511,17 +549,20 @@ export interface FileRouteTypes {
     | '/stylish-hiking-commuter-backpack'
     | '/terms'
     | '/ultra-light-kids-backpack'
+    | '/womens-lightweight-hiking-backpack'
     | '/blog/choosing-an-ultralight-backpack'
     | '/product/$handle'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BeeHikingCyclingBackpackRoute: typeof BeeHikingCyclingBackpackRoute
   BogeWadeSchoolBackpackRoute: typeof BogeWadeSchoolBackpackRoute
   CanvasToteBagRoute: typeof CanvasToteBagRoute
   CheckoutRoute: typeof CheckoutRoute
   ClearPvcBackpackRoute: typeof ClearPvcBackpackRoute
   ColorBlockKidsBackpackRoute: typeof ColorBlockKidsBackpackRoute
+  ColourBlockHikingBackpackRoute: typeof ColourBlockHikingBackpackRoute
   ColourBlockWaistChestBagRoute: typeof ColourBlockWaistChestBagRoute
   ContactRoute: typeof ContactRoute
   CorduroyToteBagRoute: typeof CorduroyToteBagRoute
@@ -554,6 +595,7 @@ export interface RootRouteChildren {
   StylishHikingCommuterBackpackRoute: typeof StylishHikingCommuterBackpackRoute
   TermsRoute: typeof TermsRoute
   UltraLightKidsBackpackRoute: typeof UltraLightKidsBackpackRoute
+  WomensLightweightHikingBackpackRoute: typeof WomensLightweightHikingBackpackRoute
   BlogChoosingAnUltralightBackpackRoute: typeof BlogChoosingAnUltralightBackpackRoute
   ProductHandleRoute: typeof ProductHandleRoute
 }
@@ -565,6 +607,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bee-hiking-cycling-backpack': {
+      id: '/bee-hiking-cycling-backpack'
+      path: '/bee-hiking-cycling-backpack'
+      fullPath: '/bee-hiking-cycling-backpack'
+      preLoaderRoute: typeof BeeHikingCyclingBackpackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/boge-wade-school-backpack': {
@@ -600,6 +649,13 @@ declare module '@tanstack/react-router' {
       path: '/color-block-kids-backpack'
       fullPath: '/color-block-kids-backpack'
       preLoaderRoute: typeof ColorBlockKidsBackpackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/colour-block-hiking-backpack': {
+      id: '/colour-block-hiking-backpack'
+      path: '/colour-block-hiking-backpack'
+      fullPath: '/colour-block-hiking-backpack'
+      preLoaderRoute: typeof ColourBlockHikingBackpackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/colour-block-waist-chest-bag': {
@@ -826,6 +882,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UltraLightKidsBackpackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/womens-lightweight-hiking-backpack': {
+      id: '/womens-lightweight-hiking-backpack'
+      path: '/womens-lightweight-hiking-backpack'
+      fullPath: '/womens-lightweight-hiking-backpack'
+      preLoaderRoute: typeof WomensLightweightHikingBackpackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/choosing-an-ultralight-backpack': {
       id: '/blog/choosing-an-ultralight-backpack'
       path: '/blog/choosing-an-ultralight-backpack'
@@ -845,11 +908,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BeeHikingCyclingBackpackRoute: BeeHikingCyclingBackpackRoute,
   BogeWadeSchoolBackpackRoute: BogeWadeSchoolBackpackRoute,
   CanvasToteBagRoute: CanvasToteBagRoute,
   CheckoutRoute: CheckoutRoute,
   ClearPvcBackpackRoute: ClearPvcBackpackRoute,
   ColorBlockKidsBackpackRoute: ColorBlockKidsBackpackRoute,
+  ColourBlockHikingBackpackRoute: ColourBlockHikingBackpackRoute,
   ColourBlockWaistChestBagRoute: ColourBlockWaistChestBagRoute,
   ContactRoute: ContactRoute,
   CorduroyToteBagRoute: CorduroyToteBagRoute,
@@ -882,6 +947,7 @@ const rootRouteChildren: RootRouteChildren = {
   StylishHikingCommuterBackpackRoute: StylishHikingCommuterBackpackRoute,
   TermsRoute: TermsRoute,
   UltraLightKidsBackpackRoute: UltraLightKidsBackpackRoute,
+  WomensLightweightHikingBackpackRoute: WomensLightweightHikingBackpackRoute,
   BlogChoosingAnUltralightBackpackRoute: BlogChoosingAnUltralightBackpackRoute,
   ProductHandleRoute: ProductHandleRoute,
 }

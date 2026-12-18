@@ -22,3 +22,5 @@
 - [x] Enforce add-on-only restrictions in offers, cart writes, saved carts, checkout and direct product links (15 regression tests and shopper browser checks passed; Shopify cart writes and checkout destination stubbed).
 
 - [ ] Verify and fix silent purchase clicks during cart refresh, including product pages, catalog cards and paired offers.
+
+- [x] Dedicated pages for the three new hiking backpacks (bee, colour-block, women's); checked in the browser
